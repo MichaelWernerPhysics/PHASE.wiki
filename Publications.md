@@ -9,6 +9,6 @@ Earlier versions of PHASE were used in the following publications. Each code ver
 
 The GitLab repository of the gravitational wave paper corrects two errors of version 1.0: the clock frequency of Rubidium is 2π · 6.8 GHz (version 1.0 used 6.8 GHz without the 2π), and the optimization of the number of diamonds Q now includes Q = Q_max.
 
-If you use PHASE, please cite it as given in [CITATION.cff](https://github.com/MichaelWernerPhysics/PHASE/blob/main/CITATION.cff).
+If you use PHASE, please cite it as given in [CITATION.cff](https://github.com/MichaelWernerPhysics/PHASE/blob/main/CITATION.cff), with the DOI [10.5281/zenodo.24396681](https://doi.org/10.5281/zenodo.24396681).
 
 Have you used PHASE in a publication? Open an [issue](https://github.com/MichaelWernerPhysics/PHASE/issues) and we add it to this list.

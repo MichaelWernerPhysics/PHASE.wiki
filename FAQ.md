@@ -60,4 +60,4 @@ Not yet. PHASE is one-dimensional, and the pulses are instantaneous kicks. Both 
 
 ## How do I cite PHASE?
 
-As given in [CITATION.cff](https://github.com/MichaelWernerPhysics/PHASE/blob/main/CITATION.cff). GitHub shows the citation under "Cite this repository" on the repository page.
+As given in [CITATION.cff](https://github.com/MichaelWernerPhysics/PHASE/blob/main/CITATION.cff). GitHub shows the citation under "Cite this repository" on the repository page. The DOI [10.5281/zenodo.24396681](https://doi.org/10.5281/zenodo.24396681) refers to all versions; Zenodo lists a separate DOI for each version.
