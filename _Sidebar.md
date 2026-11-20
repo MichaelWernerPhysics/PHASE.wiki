@@ -20,3 +20,4 @@
 - [Repository](https://github.com/MichaelWernerPhysics/PHASE)
 - [Tutorial](https://github.com/MichaelWernerPhysics/PHASE/blob/main/examples/phase_tutorial.py)
 - [Issues](https://github.com/MichaelWernerPhysics/PHASE/issues)
+- [Roadmap board](https://github.com/users/MichaelWernerPhysics/projects/1)

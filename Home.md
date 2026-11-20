@@ -26,7 +26,7 @@ Questions and bug reports go to the [issue tracker](https://github.com/MichaelWe
 
 ## Roadmap
 
-Planned after version 1.0: <!-- TODO: link the GitHub Project board once it exists -->
+The [PHASE Roadmap](https://github.com/users/MichaelWernerPhysics/projects/1) board collects the planned work, each item as an issue. Planned after version 1.0:
 
 - Trajectories in three dimensions, with the Coriolis and Eötvös effect and wavefront aberrations.
 - Finite pulse durations: box pulses first, then arbitrary pulse shapes.
