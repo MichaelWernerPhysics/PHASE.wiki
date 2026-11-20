@@ -1,0 +1,82 @@
+PHASE treats each arm of the interferometer as a classical trajectory and each laser pulse as an instantaneous momentum kick. The phase difference between the arms (upper minus lower) has three parts:
+
+Δφ = Δφ_propagation + Δφ_separation + Δφ_laser
+
+`numerical_phases` returns them in this order. Their sum is the measured phase.
+
+## Propagation phase
+
+The action along each arm, divided by ħ:
+
+Δφ_propagation = (m / ħ) ∫ [L_upper(t) - L_lower(t)] / m dt,  with  L / m = v² / 2 - φ(z)
+
+φ(z) is the potential energy per mass, e.g. φ(z) = g z - Γ z² / 2 for the model `"constant gradient"`. PHASE integrates along each time step of the trajectories: within a step, the atom moves on a parabola, and Simpson's rule on this parabola is exact in a homogeneous field. See [Accuracy and validation](Accuracy-and-Validation#time-step).
+
+With `include_internal_state_changes = True`, the Lagrangian also contains the rest energy, L / m = -c² + v² / 2 - φ(z), and the excited state has the larger mass m (1 + ħ ω / (m c²)) with ω = `clock_frequency`. An arm in the excited state therefore accumulates the extra phase -ω t_e, and the gravitational redshift of this term is included.
+
+## Separation phase
+
+If the arms do not end at the same height, the interferometer is open. The separation phase is
+
+Δφ_separation = (m / ħ) v̄ (z_lower - z_upper)
+
+at the detection, with the mean final velocity v̄ of both arms. It vanishes for a closed interferometer.
+
+## Laser phase
+
+At each pulse, an arm that receives the momentum transfer Δp (in units of ħ k) picks up the phase Δp k (z - z_ref), evaluated where and when the light reaches that arm. The height is measured from the laser that emits the light:
+
+- light travelling down: from the upper laser,
+- light travelling up: from the lower laser,
+- two-photon pulses: from the retro-reflection mirror.
+
+With Doppler tuning, k changes from pulse to pulse. Measuring the height from the laser then keeps the phase independent of the choice of the origin z = 0.
+
+For single photon transitions with the finite speed of light, the light carries the laser phase from the emission to the atom: along the light ray, k (z - z_laser) - ω t = -ω t_emission. The spatial part and the travel time cancel, and the signal comes from the different times the arms spend in the excited state (Graham et al., PRL 110, 171102 (2013)).
+
+Laser phase noise and mirror jitter are added to the laser phase, see [Signals and noise](Signals-and-Noise).
+
+## Momentum kick
+
+The velocity kick of a pulse is ħ k_eff / m, corrected for the first and second order Doppler shift and, for an atom in the excited state, for its larger mass. Higher order relativistic corrections are not included. With `include_Doppler_effect = False`, the kick is ħ k_eff / m.
+
+## Finite speed of light
+
+With `include_FSL_contribution = True`, the light travels on the rays z = z_laser ± c t. PHASE finds the moment each pulse reaches each arm by stepping along the light ray with step sizes from 1e-9 s down to 1e-37 s, while the atom moves on. The two arms interact with the same pulse at different times. For two-photon pulses, the light travels from the upper laser down to the mirror and back up to the atoms.
+
+For a Raman MZI, this changes the measured g to g (1 - 3 (g T - v) / c), which the tutorial reproduces (section 3).
+
+## Doppler tuning
+
+With `include_Doppler_effect = True`, the laser of each pulse is tuned to the Doppler-shifted resonance of the moving atoms, and the kick contains the Doppler terms. Without it, the lasers have fixed frequencies and the kick is ħ k_eff / m.
+
+## Gravitational field
+
+The field along the vertical axis is
+
+g(z) = g - Γ z   (model `"constant gradient"`, Γ = 0 for `"homogeneous"`)
+
+plus the optional contributions:
+
+- `add_gravity`: a constant extra acceleration, e.g. the tides,
+- tungsten test masses at `tungsten_positions`,
+- gravity gradient noise (`GGN_noise`).
+
+The trajectories are integrated in steps of length dt: z → z + v dt - g(z) dt² / 2 and v → v - g(z) dt. In a homogeneous field this is exact, otherwise first order in dt. By the principle of stationary action, this error only enters the phase to second order. The gravity gradient noise enters only the potential, not the trajectories, i.e. to first order in the noise.
+
+## Gravitational waves
+
+A `GravWave` has the strain h(t) = h sin(2π f t + φ₀). It stretches the baseline: when PHASE computes the travel time of a pulse, the heights of both lasers and of the atom are scaled by (1 + h(t) / 2). This changes the arrival times of the light and hence, for single photon transitions, the time in the excited state. The effect needs `include_FSL_contribution = True`.
+
+## Coordinates
+
+Heights z point upwards. g, Γ and `clock_frequency` refer to z = 0: an atom in the excited state at the height z sees the redshifted transition frequency. The [README](https://github.com/MichaelWernerPhysics/PHASE#conventions) lists all conventions.
+
+## What is not modelled
+
+- Rotations (Sagnac and Coriolis terms), the Eötvös effect, transverse motion and wavefront aberrations: PHASE is one-dimensional. Planned with trajectories in three dimensions.
+- Finite pulse durations, Rabi dynamics, populations and contrast: PHASE returns phases only. Planned: box pulses first, then arbitrary pulse shapes.
+- Mirror jitter in single photon pulses.
+- The later emission of the direct beam of a two-photon pulse for the laser phase noise.
+
+Details are in the [README](https://github.com/MichaelWernerPhysics/PHASE#known-limitations), the planned work on the [roadmap](Home#roadmap).

@@ -1,0 +1,63 @@
+## `AtomOutsideBaselineError`
+
+An atom has left the space between the lasers before the detection. There, the light cannot reach it, and the phase has no meaning. The message gives the heights the arm reaches. Check the launch velocity against the pulse separations, or move the lasers (`lower_laser_height`, `baseline`). For a sequence of Q diamonds (duration 2 Q T), the launch velocity v₀ = Q g T brings the atoms back to the launch height at the end.
+
+## "Two-photon pulses need the k-vectors of both beams"
+
+Two-photon pulses need `k_vector = [k_1, k_2]` in the `Interferometer`, e.g. `[k_eff / 2, k_eff / 2]`. A single number is for single photon pulses.
+
+## "Single photon transitions with the finite speed of light need include_internal_state_changes = True"
+
+The laser phase of a single photon transition does not depend on the trajectory; the signal comes from the time in the excited state. Pass `include_internal_state_changes = True`, or switch off the finite speed of light (`include_FSL_contribution = False, include_Doppler_effect = False`) for the textbook result.
+
+## "The single photon frequency k_effective c … does not match clock_frequency"
+
+With the finite speed of light, the photon has to carry the transition energy. Set `clock_frequency = k * c` (with `c = Decimal(scipy.constants.speed_of_light)`), as `mach_zehnder(..., clock_frequency = k * c)` does.
+
+## "Single photon pulses with the finite speed of light need the light direction"
+
+Set `single_photon_laser_direction`: `"Up"` for light from the lower laser, `"Down"` for light from the upper laser, `None` for two-photon pulses. See [Defining an interferometer](Defining-an-Interferometer#pulse-types-and-k-vectors).
+
+## The total phase is huge
+
+A Raman MZI with T = 1 s has a phase of -1.6e8 rad, that is -k_eff g T². Effects of interest are usually small parts of it. Compute them as a difference of two runs, see [Computing phases](Computing-Phases#working-with-differences).
+
+## My gravitational wave has no effect
+
+Gravitational waves act through the light travel time. Keep `include_FSL_contribution = True` (the default).
+
+## My laser phase noise or mirror jitter has no effect
+
+Both need two things: the noise source in `interferometer.noise` (`"Laser Phase"`, `"Mirror Jitter"`) and the random phases (`random_phases_laser_noise`, `random_phases_mirror_jitter`). Random phases without the noise source are ignored, and PHASE warns about it. Mirror jitter only enters two-photon pulses.
+
+## "random_phases_laser_noise needs one random phase per line of the noise model"
+
+Pass one phase per line, e.g. `rng.uniform(0, 2 * np.pi, len(laser_noise.frequencies_and_noise))`. After `set_white_phase_noise(number_of_lines = …)` or `set_white_mirror_jitter(number_of_lines = …)`, the number changes. See [Signals and noise](Signals-and-Noise#laser-phase-noise).
+
+## The laser phase noise of my gradiometer is exactly zero
+
+That is expected. Both interferometers of a single photon gradiometer see the same pulses, so the noise cancels in the difference.
+
+## How many time steps do I need?
+
+The default of 1000 steps per pulse separation resolves the gradient, finite speed of light and test mass terms to about 1e-9 (relative). For a new geometry or a very local potential, compare the results for n and 2n steps, see [Accuracy and validation](Accuracy-and-Validation#time-step).
+
+## I lose precision in parallel runs
+
+The 45-digit precision of the `decimal` module is set per thread. In a thread pool, set `decimal.getcontext().prec = 45` in every worker, or use processes.
+
+## Does PHASE run on GPUs or clusters?
+
+Not yet. `Decimal` runs on the CPU only, and a GPU computes with 16 digits (float64) instead of 45. For scans, run `numerical_phases` in several processes, e.g. with `concurrent.futures.ProcessPoolExecutor`. Parallel computing on CPU clusters and GPUs is on the [roadmap](Home#roadmap).
+
+## `ModuleNotFoundError: No module named 'phase'` after `pixi install`
+
+Is the repository in a folder synced by iCloud? See [Installation](Installation#known-pitfall-cloud-synced-folders).
+
+## Can PHASE do rotations, three dimensions or finite pulse durations?
+
+Not yet. PHASE is one-dimensional, and the pulses are instantaneous kicks. Both are planned: trajectories in three dimensions with the Coriolis and Eötvös effect and wavefront aberrations, and finite pulse durations, first box pulses, then arbitrary pulse shapes. See the limitations in the [README](https://github.com/MichaelWernerPhysics/PHASE#known-limitations) and the [roadmap](Home#roadmap).
+
+## How do I cite PHASE?
+
+As given in [CITATION.cff](https://github.com/MichaelWernerPhysics/PHASE/blob/main/CITATION.cff). GitHub shows the citation under "Cite this repository" on the repository page.

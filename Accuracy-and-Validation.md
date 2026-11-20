@@ -1,0 +1,62 @@
+## Numerical precision
+
+`import phase` sets the precision of Python's `decimal` context to 45 significant digits. All phases and trajectories are computed with it, so tiny effects remain visible next to a total phase of 1e8 rad.
+
+- The precision belongs to the thread. New threads start with Python's default of 28 digits. In a thread pool, set `decimal.getcontext().prec = 45` in every worker, or use processes instead: each process imports PHASE and gets 45 digits.
+- Floats keep their binary rounding error when they are converted. Use `Decimal("0.1")` instead of `0.1` if the last digits matter.
+- The noise models, the gravity gradient noise and the test masses are evaluated with numpy in double precision. Their contributions are accurate to about 1e-16 of their own size.
+
+## Time step
+
+`time_discretization = n` splits every pulse separation into n steps (default 1000).
+
+- **Trajectories:** exact in a homogeneous field, first order in the time step with a gradient or test masses.
+- **Propagation phase:** PHASE integrates the Lagrangian along each step: the atom moves on a parabola within the step, and Simpson's rule on this parabola is exact in a homogeneous field and of fourth order otherwise. By the principle of stationary action, the error of the trajectories only enters the phase to second order.
+
+With the default of 1000 steps, the results hardly depend on the number of steps:
+
+| Case | 1000 steps | 2000 steps |
+| --- | --- | --- |
+| [Butterfly](Defining-an-Interferometer#a-custom-geometry-the-butterfly), T = 0.5 s, homogeneous field (exact: 0) | -6e-32 rad | 2e-32 rad |
+| Gravity gradient term of a Raman MZI, against an exact calculation | 2.4e-9 | 1.2e-9 |
+| Finite speed of light correction, Raman MZI (tutorial section 3) | 1.549524985582e1 rad | 1.549524985582e1 rad |
+| Test mass signal (tutorial section 9) | -1.681805826e-3 rad | -1.681805826e-3 rad |
+
+To check the convergence for a new geometry or a very local potential, compare the results for n and 2n steps.
+
+Until November 2026, PHASE summed the Lagrangian at the end points of the steps instead. That was first order in the time step: The error was large for each arm and only cancelled between the arms in symmetric geometries such as the Mach-Zehnder interferometer. For the butterfly, 2 k_eff g T² / n remained (7.9e4 rad for 1000 steps), and the finite speed of light correction, the gravity gradient term and test mass signals were off by 7e-4 to 1e-2 without the extrapolation 2 φ(2n) - φ(n).
+
+## Runtime
+
+On an Apple silicon Mac, for a Mach-Zehnder interferometer with T = 1 s:
+
+| Configuration | Time |
+| --- | --- |
+| 1000 steps, without the finite speed of light | 0.02 s |
+| 1000 steps, with the finite speed of light | 0.03 s |
+| 2000 steps, with the finite speed of light | 0.05 s |
+| with gravity gradient noise (10 modes) | 0.13 s |
+| with a test mass | 0.5 s |
+
+The whole tutorial runs in about six seconds.
+
+## Comparison with analytic results
+
+The tutorial ([examples/phase_tutorial.py](https://github.com/MichaelWernerPhysics/PHASE/blob/main/examples/phase_tutorial.py)) compares every result with the analytic expectation. These are its results with 1000 steps per pulse separation:
+
+| Check | Analytic expectation | Relative deviation |
+| --- | --- | --- |
+| Raman MZI, T = 1 s and T = 0.1 s | -k_eff g T² | 3e-40, 9e-40 |
+| Gravity gradient term, two launch conditions | k_eff Γ T² (z₀ + (v₀ + v_rec / 2) T - 7/12 g T²) | 1.2e-6: the terms of order Γ² T² |
+| Recoil term in the gradient, n = 5, T = 0.2 s | ħ (n k_eff)² Γ T³ / (2m) | 1e-6 |
+| Finite speed of light, Raman MZI, 1000 and 2000 steps | 3 k_eff g T² (g T - v) / c | 5.6e-8, the higher orders in 1/c |
+| Sr clock MZI, light up and down (with the redshift term) | ∓ k g (1 + 2x) T², x = ±(g T - v₀) / c | 3e-11 |
+| The same without the redshift term | ∓ k g T² | 7e-9: PHASE resolves the redshift |
+| Multi-diamond, Q = 1 to 3 diamonds, n = 1 to 10 | -Q n k g T² | 3e-11 to 3e-10, the FSL corrections of order g T / c |
+| Gradiometer, Δz = 5 m | -k_eff Γ T² Δz | 2e-6, the gradient terms of higher order |
+| Tidal acceleration | -k_eff a T² | 6e-33 |
+| Gravitational wave response, h = 2e-15 vs 1e-15 | ratio 2 | 2.000000 |
+
+Run `pixi run tutorial` to reproduce the table. The test suite (`pixi run test`) has its own analytic checks and runs the tutorial as a smoke test.
+
+One of them checks the absolute gravitational wave response of a gradiometer, set up as in Fig. 3 of the [gravitational wave paper](Publications): Sr clock transition (698 nm), Q = 5 diamonds, n = 1, T = 0.5 s, f = 1 Hz, ensembles 69.3274 m apart, h = 1e-15. The numerical response, 6.2406e-6 rad, agrees with the formula of the paper, 2 Q n k h L sinc(n ω L / 2c) cos(ω (n - 1) L / 2c) cos(ω L / 2c), to 8e-8 for both light directions. This deviation does not change between 100 and 3000 steps.
