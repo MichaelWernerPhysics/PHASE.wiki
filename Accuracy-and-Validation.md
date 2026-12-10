@@ -17,7 +17,7 @@ With the default of 1000 steps, the results hardly depend on the number of steps
 
 | Case | 1000 steps | 2000 steps |
 | --- | --- | --- |
-| [Butterfly](Defining-an-Interferometer#a-custom-geometry-the-butterfly), T = 0.5 s, homogeneous field (exact: 0) | -6e-32 rad | 2e-32 rad |
+| [Butterfly](Defining-an-Interferometer#a-custom-geometry-the-butterfly), T = 0.5 s, homogeneous field, without the finite speed of light (exact: 0) | -6e-32 rad | 2e-32 rad |
 | Gravity gradient term of a Raman MZI, against an exact calculation | 2.4e-9 | 1.2e-9 |
 | Finite speed of light correction, Raman MZI (tutorial section 3) | 1.549524985582e1 rad | 1.549524985582e1 rad |
 | Test mass signal (tutorial section 9) | -1.681805826e-3 rad | -1.681805826e-3 rad |
