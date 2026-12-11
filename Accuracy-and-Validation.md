@@ -11,7 +11,7 @@
 `time_discretization = n` splits every pulse separation into n steps (default 1000).
 
 - **Trajectories:** exact in a homogeneous field, first order in the time step with a gradient or test masses.
-- **Propagation phase:** PHASE integrates the Lagrangian along each step: the atom moves on a parabola within the step, and Simpson's rule on this parabola is exact in a homogeneous field and of fourth order otherwise. By the principle of stationary action, the error of the trajectories only enters the phase to second order.
+- **Propagation phase:** PHASE integrates the Lagrangian along each step: the atom moves on a parabola within the step, and Simpson's rule on this parabola is exact in a homogeneous field and of fourth order otherwise. The phase is computed along the numerical trajectories, so with a gradient or test masses it inherits their first order error, see the gravity gradient term in the table below.
 
 With the default of 1000 steps, the results hardly depend on the number of steps:
 
