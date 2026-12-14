@@ -66,7 +66,7 @@ random_phases = rng.uniform(0, 2 * np.pi, len(gravitational_model.frequencies_an
 jitter = total(numerical_phases(random_phases_mirror_jitter = random_phases, **settings)) - reference
 ```
 
-Mirror jitter only enters two-photon pulses. Both noise sources can be combined: `noise = ["Laser Phase", "Mirror Jitter"]`.
+Mirror jitter only enters two-photon pulses. The displacement is taken at the reflection time of laser 1, one baseline / c after its emission. This time is the same for both arms and for both ensembles of a gradiometer, so a common mirror jitter cancels in a two-photon gradiometer, up to the Doppler tuning of the arms (g Δz / c², 5e-16 for Δz = 5 m). Both noise sources can be combined: `noise = ["Laser Phase", "Mirror Jitter"]`.
 
 ## Gravity gradient noise
 
