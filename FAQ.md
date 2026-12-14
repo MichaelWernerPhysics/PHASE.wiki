@@ -2,9 +2,13 @@
 
 An atom has left the space between the lasers before the detection. There, the light cannot reach it, and the phase has no meaning. The message gives the heights the arm reaches. Check the launch velocity against the pulse separations, or move the lasers (`lower_laser_height`, `baseline`). For a sequence of Q diamonds (duration 2 Q T), the launch velocity v₀ = Q g T brings the atoms back to the launch height at the end.
 
-## "Two-photon pulses need the k-vectors of both beams"
+## "… pulse needs the k-vectors of both beams"
 
-Two-photon pulses need `k_vector = [k_1, k_2]` in the `Interferometer`, e.g. `[k_eff / 2, k_eff / 2]`. A single number is for single photon pulses.
+Bragg and Raman pulses need `k_vector = [k_1, k_2]` in their `LightPulse`, e.g. `[k_eff / 2, k_eff / 2]`. A single number is for single photon pulses.
+
+## "Pulse … is a Bragg pulse, but changes the internal state"
+
+Two-photon pulses that change the internal state have the type `"Raman"`, those that keep it `"Bragg"`. The `Interferometer` checks the type of each pulse against the internal state lists of both arms. See [Defining an interferometer](Defining-an-Interferometer#pulse-types-and-k-vectors).
 
 ## "Single photon transitions with the finite speed of light need include_internal_state_changes = True"
 
@@ -16,7 +20,7 @@ With the finite speed of light, the photon has to carry the transition energy. S
 
 ## "Single photon pulses with the finite speed of light need the light direction"
 
-Set `single_photon_laser_direction`: `"Up"` for light from the lower laser, `"Down"` for light from the upper laser, `None` for two-photon pulses. See [Defining an interferometer](Defining-an-Interferometer#pulse-types-and-k-vectors).
+Set the `direction` of the `LightPulse`: `"Up"` for light from the lower laser, `"Down"` for light from the upper laser. Bragg and Raman pulses have no direction. See [Defining an interferometer](Defining-an-Interferometer#pulse-types-and-k-vectors).
 
 ## The total phase is huge
 
