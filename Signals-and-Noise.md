@@ -26,7 +26,7 @@ White phase noise of the laser with a constant one-sided PSD in a frequency band
 
 1. Set the spectrum (optional): `set_white_phase_noise(psd, min_frequency, max_frequency, number_of_lines)`. It changes the module-wide state, so call it before the calculation.
 2. Add `"Laser Phase"` to `interferometer.noise`.
-3. Pass one random phase per line as `random_phases_laser_noise`.
+3. Pass one random phase per line as `random_phases_laser_noise`. Two-photon pulses need a second realization for laser 2, `random_phases_laser_noise_2`.
 
 ```python
 import numpy as np
@@ -44,10 +44,11 @@ for _ in range(100):
 print(f"phase noise: {np.std(samples):.2e} rad")
 ```
 
-- The atom picks up the laser phase at the **emission** time of the pulse, since the light carries it. For two-photon pulses, this is the emission time of the retro-reflected beam (the delay of the direct beam is neglected).
+- The atom picks up the laser phase at the **emission** time of the pulse, since the light carries it.
+- Two-photon pulses absorb from laser 1 (the retro-reflected beam) and emit into laser 2 (the direct beam), two independent lasers with the same PSD: each pulse imprints p (φ₁(t₁) - φ₂(t₂)). Laser 2 is emitted 2 (z_atom - z_mirror) / c after laser 1, so it needs its own random phases (`random_phases_laser_noise_2`), and a `ValueError` points out if they are missing.
 - Read the number of lines through the module, `laser_noise.frequencies_and_noise`. `set_white_phase_noise` replaces this list, so a name imported with `from … import frequencies_and_noise` keeps the old one.
 - `numerical_phases` checks that there is one phase per line and raises a `ValueError` otherwise. Random phases of a noise source that is not in `interferometer.noise` are ignored, with a warning.
-- In a single photon gradiometer, both interferometers see the same pulses and the noise cancels in the difference (tutorial section 8, Graham et al. 2013).
+- In a single photon gradiometer, both interferometers see the same pulses and the noise cancels in the difference (tutorial section 8, Graham et al. 2013). In a two-photon gradiometer, the noise of laser 1 cancels, but laser 2 is emitted at different times for both ensembles (2 Δz / c apart), so its noise remains.
 
 ## Mirror jitter
 

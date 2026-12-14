@@ -36,7 +36,7 @@ Pass one phase per line, e.g. `rng.uniform(0, 2 * np.pi, len(laser_noise.frequen
 
 ## The laser phase noise of my gradiometer is exactly zero
 
-That is expected. Both interferometers of a single photon gradiometer see the same pulses, so the noise cancels in the difference.
+That is expected. Both interferometers of a single photon gradiometer see the same pulses, so the noise cancels in the difference. In a two-photon gradiometer, only the noise of laser 1 cancels.
 
 ## How many time steps do I need?
 

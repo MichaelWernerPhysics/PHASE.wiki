@@ -77,6 +77,5 @@ Heights z point upwards. g, Γ and `clock_frequency` refer to z = 0: an atom in 
 - Rotations (Sagnac and Coriolis terms), the Eötvös effect, transverse motion and wavefront aberrations: PHASE is one-dimensional. Planned with trajectories in three dimensions.
 - Finite pulse durations, Rabi dynamics, populations and contrast: PHASE returns phases only. Planned: box pulses first, then arbitrary pulse shapes.
 - Mirror jitter in single photon pulses.
-- The later emission of the direct beam of a two-photon pulse for the laser phase noise.
 
 Details are in the [README](https://github.com/MichaelWernerPhysics/PHASE#known-limitations), the planned work on the [roadmap](Home#roadmap).

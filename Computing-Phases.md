@@ -87,7 +87,8 @@ Details are in [Signals and noise](Signals-and-Noise).
 | Parameter | Default | Meaning |
 | --- | --- | --- |
 | `gw` | `zeroGW` | Gravitational wave, a `GravWave` |
-| `random_phases_laser_noise` | `None` | One random phase per line of the laser phase noise. Used if `"Laser Phase"` is in `interferometer.noise` |
+| `random_phases_laser_noise` | `None` | One random phase per line of the laser phase noise. Used if `"Laser Phase"` is in `interferometer.noise`. For two-photon pulses: laser 1 (retro-reflected beam) |
+| `random_phases_laser_noise_2` | `None` | Two-photon pulses: the random phases of laser 2 (direct beam), needed with `random_phases_laser_noise` |
 | `random_phases_mirror_jitter` | `None` | One random phase per line of the mirror vibrations. Used if `"Mirror Jitter"` is in `interferometer.noise` |
 | `GGN_noise` | `None` | Gravity gradient noise, a `GGN_Noise_Model` |
 | `z_offset` | 10.0 | Height of the surface in m for the GGN model `"underground"` |
