@@ -50,9 +50,8 @@ The tutorial ([examples/phase_tutorial.py](https://github.com/MichaelWernerPhysi
 | Gravity gradient term, two launch conditions | k_eff Γ T² (z₀ + (v₀ + v_rec / 2) T - 7/12 g T²) | 1.2e-6: the terms of order Γ² T² |
 | Recoil term in the gradient, n = 5, T = 0.2 s | ħ (n k_eff)² Γ T³ / (2m) | 1e-6 |
 | Finite speed of light, Raman MZI, 1000 and 2000 steps | 3 k_eff g T² (g T - v) / c | 5.6e-8, the higher orders in 1/c |
-| Sr clock MZI, light up and down (with the redshift term) | ∓ k g (1 + 2x) T², x = ±(g T - v₀) / c | 3e-11 |
-| The same without the redshift term | ∓ k g T² | 7e-9: PHASE resolves the redshift |
-| Multi-diamond, Q = 1 to 3 diamonds, n = 1 to 10 | -Q n k g T² | 3e-11 to 3e-10, the FSL corrections of order g T / c |
+| Sr clock MZI, light up and down | ∓ k g T² | 3.3e-9, the FSL corrections of order g T / c |
+| Multi-diamond, Q = 1 to 3 diamonds, n = 1 to 10 | -Q n k g T² | 1e-11 to 3e-10, the FSL corrections of order g T / c |
 | Gradiometer, Δz = 5 m | -k_eff Γ T² Δz | 2e-6, the gradient terms of higher order |
 | Tidal acceleration | -k_eff a T² | 6e-33 |
 | Gravitational wave response, h = 2e-15 vs 1e-15 | ratio 2 | 2.000000 |

@@ -32,13 +32,15 @@ At each pulse, an arm that receives the momentum transfer Δp (in units of ħ k)
 
 With Doppler tuning, k changes from pulse to pulse. Measuring the height from the laser then keeps the phase independent of the choice of the origin z = 0.
 
-For single photon transitions with the finite speed of light, the light carries the laser phase from the emission to the atom: along the light ray, k (z - z_laser) - ω t = -ω t_emission. The spatial part and the travel time cancel, and the signal comes from the different times the arms spend in the excited state (Graham et al., PRL 110, 171102 (2013)).
+For single photon transitions, the photon that changes the internal state imprints the phase of the light, with the wave number k_i = ω_i / c of the Doppler tuned laser (see [Doppler tuning](#doppler-tuning)). With the finite speed of light, the light carries the laser phase from the emission to the atom: along the light ray, k_i (z - z_laser) - ω_i t = -ω_i t_emission. The spatial part and the travel time cancel exactly, and the signal comes from the different times the arms spend in the excited state (Graham et al., PRL 110, 171102 (2013)). The further photon momenta of an LMT pulse are pairs of counter-propagating photons and keep the laser phase k (z - z_laser).
 
 Laser phase noise and mirror jitter are added to the laser phase, see [Signals and noise](Signals-and-Noise).
 
 ## Momentum kick
 
-The velocity kick of a pulse is ħ k_eff / m, corrected for the first and second order Doppler shift at the reference velocity of the pulse (see [Doppler tuning](#doppler-tuning)) and, for an atom in the excited state, for its larger mass. Higher order relativistic corrections are not included. With `include_Doppler_effect = False`, the kick is ħ k_eff / m.
+The velocity kick of a two-photon pulse is ħ k_eff / m, corrected for the first and second order Doppler shift at the reference velocity of the pulse (see [Doppler tuning](#doppler-tuning)) and, for an atom in the excited state, for its larger mass. Higher order relativistic corrections are not included. With `include_Doppler_effect = False`, the kick is ħ k_eff / m.
+
+A single photon pulse transfers the momentum of the light, ħ k_i for the photon that changes the internal state and ħ k for each LMT pair. The momentum m v of the atom is conserved while its mass changes from m to m' (m (1 + ħ ω / (m c²)) in the excited state): v' = (m v + ħ k_i) / m'. For an atom that moves with the reference velocity of the pulse, the Doppler shift of k_i and the change of the mass cancel to first order, and the kick is ħ k / m'.
 
 ## Finite speed of light
 
