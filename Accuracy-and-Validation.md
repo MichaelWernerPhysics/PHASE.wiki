@@ -37,6 +37,7 @@ On an Apple silicon Mac, for a Mach-Zehnder interferometer with T = 1 s:
 | 2000 steps, with the finite speed of light | 0.05 s |
 | with gravity gradient noise (10 modes) | 0.13 s |
 | with a test mass | 0.5 s |
+| Bragg LMT with n = 10 and n = 100, with the finite speed of light (split pulses) | 0.2 s and 1.9 s |
 
 The whole tutorial runs in about six seconds.
 
@@ -49,13 +50,13 @@ The tutorial ([examples/phase_tutorial.py](https://github.com/MichaelWernerPhysi
 | Raman MZI, T = 1 s and T = 0.1 s | -k_eff g T² | 3e-40, 9e-40 |
 | Gravity gradient term, two launch conditions | k_eff Γ T² (z₀ + (v₀ + v_rec / 2) T - 7/12 g T²) | 1.2e-6: the terms of order Γ² T² |
 | Recoil term in the gradient, n = 5, T = 0.2 s | ħ (n k_eff)² Γ T³ / (2m) | 1e-6 |
-| Finite speed of light, Raman MZI, 1000 and 2000 steps | 3 k_eff g T² (g T - v) / c | 5.6e-8, the higher orders in 1/c |
+| Finite speed of light, Raman MZI, 1000 and 2000 steps | 3 k_eff g T² (g T - v) / c | 8.5e-8, the higher orders in 1/c |
 | Sr clock MZI, light up and down | ∓ k g T² | 3.3e-9, the FSL corrections of order g T / c |
-| Multi-diamond, Q = 1 to 3 diamonds, n = 1 to 10 | -Q n k g T² | 1e-11 to 3e-10, the FSL corrections of order g T / c |
+| Multi-diamond, Q = 1 to 3 diamonds, n = 1 and 10 | -Q n k g T² | 1.1e-11 for n = 1, the FSL corrections of order g T / c; 8.6e-8 / Q for n = 10, the timing of the split pulses (see [Defining an interferometer](Defining-an-Interferometer#pulse-types-and-k-vectors)) |
 | Gradiometer, Δz = 5 m | -k_eff Γ T² Δz | 2e-6, the gradient terms of higher order |
 | Tidal acceleration | -k_eff a T² | 6e-33 |
 | Gravitational wave response, h = 2e-15 vs 1e-15 | ratio 2 | 2.000000 |
 
 Run `pixi run tutorial` to reproduce the table. The test suite (`pixi run test`) has its own analytic checks and runs the tutorial as a smoke test.
 
-One of them checks the absolute gravitational wave response of a gradiometer, set up as in Fig. 3 of the [gravitational wave paper](Publications): Sr clock transition (698 nm), Q = 5 diamonds, n = 1, T = 0.5 s, f = 1 Hz, ensembles 69.3274 m apart, h = 1e-15. The numerical response, 6.2406e-6 rad, agrees with the formula of the paper, 2 Q n k h L sinc(n ω L / 2c) cos(ω (n - 1) L / 2c) cos(ω L / 2c), to 8e-8 for both light directions. This deviation does not change between 100 and 3000 steps.
+One of them checks the absolute gravitational wave response of a gradiometer, set up as in Fig. 3 of the [gravitational wave paper](Publications): Sr clock transition (698 nm), Q = 5 diamonds, n = 1, T = 0.5 s, f = 1 Hz, ensembles 69.3274 m apart, h = 1e-15. The numerical response, 6.2406e-6 rad, agrees with the formula of the paper, 2 Q n k h L sinc(n ω L / 2c) cos(ω (n - 1) L / 2c) cos(ω L / 2c), to 8e-8 for both light directions. This deviation does not change between 100 and 3000 steps. With n = 3 and n = 4, each pulse is split into single photon pulses, and the responses, 1.8722e-5 rad and 2.4963e-5 rad, agree with the formula to 3e-8 and 2e-10.

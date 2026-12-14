@@ -10,6 +10,14 @@ Bragg and Raman pulses need `k_vector = [k_1, k_2]` in their `LightPulse`, e.g. 
 
 Two-photon pulses that change the internal state have the type `"Raman"`, those that keep it `"Bragg"`. The `Interferometer` checks the type of each pulse against the internal state lists of both arms. See [Defining an interferometer](Defining-an-Interferometer#pulse-types-and-k-vectors).
 
+## "… changes the internal state, so an odd number changes it" (or "so an even number keeps it")
+
+With the finite speed of light, each photon of a single photon pulse changes the internal state, also for one photon momentum per pulse. An arm that goes from g to e (or back) needs an odd number of photon momenta, an arm that keeps its internal state an even number. Photon momenta without a change of the internal state are Bragg pulses: A single photon MZI with all arms in g and n = 1, e.g. `mach_zehnder(..., interaction_type = "Single_Photon", clock = False)`, only works without the finite speed of light. With it, use `clock = True` and `include_internal_state_changes = True`. `mach_zehnder` and `create_MZI` set the internal states for odd and even n. See [Defining an interferometer](Defining-an-Interferometer#pulse-types-and-k-vectors).
+
+## "… the first photon of each arm needs light travelling down" (or "up")
+
+The `direction` of a single photon LMT pulse is the light direction of its first photon, and the light alternates from there. Absorption (g to e) kicks the atom along the light, stimulated emission (e to g) against it. If no arm can start with the given direction, set the other one. For example, the closing pulse of a clock MZI with an even n kicks an arm in g against the direction of the first pulse, so its light comes from the other laser. `mach_zehnder` and `create_MZI` do this for you.
+
 ## "Single photon transitions with the finite speed of light need include_internal_state_changes = True"
 
 The laser phase of a single photon transition does not depend on the trajectory; the signal comes from the time in the excited state. Pass `include_internal_state_changes = True`, or switch off the finite speed of light (`include_FSL_contribution = False, include_Doppler_effect = False`) for the textbook result.

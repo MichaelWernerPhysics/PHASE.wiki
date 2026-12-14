@@ -50,7 +50,7 @@ This is what `mach_zehnder(T = 1, k_vector = [k_eff / 2, k_eff / 2])` returns.
 
 ## Pulse types and k-vectors
 
-Each pulse is a `LightPulse(type, k_vector, direction = None, detuning = 0)`:
+Each pulse is a `LightPulse(type, k_vector, direction = None, detuning = 0, duration = 1e-6)`:
 
 | Parameter | Meaning |
 | --- | --- |
@@ -58,6 +58,7 @@ Each pulse is a `LightPulse(type, k_vector, direction = None, detuning = 0)`:
 | `k_vector` | Required. A number for single photon pulses, `[k_1, k_2]` for Bragg and Raman pulses, in 1/m |
 | `direction` | `"Up"` or `"Down"` for single photon pulses, `None` for Bragg and Raman pulses |
 | `detuning` | Dimensionless detuning δ, see below. Default 0 |
+| `duration` | Minimum time between two pulses in s, default 1 µs. Only used for the split pulses of LMT with the finite speed of light, see below |
 
 **Two-photon pulses** (`"Bragg"` and `"Raman"`) need the k-vectors of both beams, `k_vector = [k_1, k_2]`, with k_eff = k_1 + k_2. The light comes from the upper laser, is reflected at the mirror at `lower_laser_height`, and the pulse reaches the atoms with the reflected beam. `k_1` is the retro-reflected beam, which also carries the mirror jitter. For a Raman transition with two beams of nearly equal wavelength, `[k_eff / 2, k_eff / 2]` is a good choice. Bragg pulses keep the internal state of both arms, Raman pulses change it in at least one arm.
 
@@ -68,11 +69,23 @@ Each pulse is a `LightPulse(type, k_vector, direction = None, detuning = 0)`:
 
 This is the direction of the light, not of the kick. Absorption (g to e) kicks the atom along the light, stimulated emission (e to g) against it. The `Interferometer` checks the directions against the momentum transfer and the state change of each pulse.
 
-For single photon transitions with the finite speed of light, the photon energy has to match the internal energy, k c = `clock_frequency` (checked to 1e-9), and `numerical_phases` needs `include_internal_state_changes = True`.
+For single photon transitions with the finite speed of light, the photon energy has to match the internal energy, k c = `clock_frequency` (checked to 1e-9), and `numerical_phases` needs `include_internal_state_changes = True`. Each photon changes the internal state, also for one photon momentum per pulse: an arm that receives an odd number of photon momenta has to change its internal state, an arm that receives an even number has to keep it. Photon momenta without a change of the internal state are Bragg pulses.
 
 The momentum lists count photon momenta ħ k_eff. Hence all pulses need the same k_eff, and all Bragg and Raman pulses the same beams `[k_1, k_2]`. Different k-vectors per pulse are not supported yet.
 
-**Large momentum transfer** is modelled as an instantaneous kick of n photon momenta. In a single photon pulse with n > 1, one photon changes the internal state and the other n - 1 are treated as pairs of counter-propagating photons, so the interferometer measures n k g T² in total.
+**Large momentum transfer** (n > 1 photon momenta per pulse): With the finite speed of light, `numerical_phases` splits each such pulse into n pulses with one photon momentum each, so that every photon travels from its laser to the atoms:
+
+- Bragg: n first-order Bragg pulses with the same beams.
+- Single photon: each photon changes the internal state, so the light direction alternates, starting with the `direction` of the pulse, and all photons kick an arm in the same direction. An odd n changes the internal state, an even n keeps it. The `direction` of the pulse is the light direction of its first photon: an arm whose first photon needs the other direction starts with the second split pulse.
+- Raman: not supported yet, `numerical_phases` raises an error.
+
+The first split pulse keeps the time of the pulse, each next one follows one `duration` later, plus `baseline` / c when the light direction flips. An arm that receives photon momenta gets one per split pulse. If the arms receive different numbers of photon momenta, the arm with fewer takes part in the first of its split pulses only. The relaunch of a pulse acts after its last split pulse.
+
+With an even n, the arms of a clock MZI are in g between the pulses. At the mirror pulse, both need opposite kicks, so one arm starts with the second split pulse: the mirror takes n + 1 split pulses, and its photons come on average half a split interval d = `duration` + `baseline` / c later. To first order, this timing asymmetry changes the measured g by (v₀ + s v_rec / 2 - g T) d / T², with the launch velocity v₀, the light direction s of the first pulse and the recoil velocity v_rec of the n photon momenta (2e-8 of g for v₀ - g T = 0.2 m/s and T = 1 s).
+
+**Other sequences** can be written out pulse by pulse instead, with at most one photon momentum per arm and `LightPulse`, and the `time_intervals` between them. PHASE does not split such pulses and computes the sequence as given. For example, the clock MZI with n = 2, written out with its mirror pulse half a split interval earlier, measures g without the timing asymmetry (`test_written_out_lmt_sequence_is_computed_as_given` in the tests).
+
+Without the finite speed of light, the n photon momenta are imprinted in a single instant. In a single photon pulse with an odd n, one photon then changes the internal state, and the other photon momenta are pairs of counter-propagating photons. Either way, the interferometer measures n k g T² to leading order.
 
 ## Internal states
 
@@ -92,8 +105,8 @@ All of this has to keep the atoms between the lasers until the detection, otherw
 
 [`phase.geometries`](https://github.com/MichaelWernerPhysics/PHASE/blob/main/src/phase/geometries.py) contains two builders:
 
-- `mach_zehnder(T, k_vector, n = 1, interaction_type = "Two_Photon", clock = False, direction = "Up", ...)`: the three-pulse MZI with n photon momenta per pulse. With `clock = True`, the kicked arm is in the excited state between the pulses: a clock interferometer for `interaction_type = "Single_Photon"`. `interaction_type = "Two_Photon"` gives Bragg pulses, or Raman pulses with `clock = True`.
-- `create_MZI(time, diamonds, N_LMT, k_eff, ..., direction = "Up")`: Q diamonds in a row with `N_LMT` photon momenta per pulse, driven by single photon pulses. It sets `clock_frequency = k_eff c`. With `direction = "Up"`, the light comes from the lower laser; with `"Down"`, it comes from the upper laser and the momentum transfers point down. The geometry of the [gravitational wave paper](Publications), with the laser at the top, corresponds to `"Down"`. For its Fig. 3, both directions give the same magnitude of the gravitational wave response.
+- `mach_zehnder(T, k_vector, n = 1, interaction_type = "Two_Photon", clock = False, direction = "Up", ...)`: the three-pulse MZI with n photon momenta per pulse. With `clock = True`, the internal states change, a clock interferometer for `interaction_type = "Single_Photon"`: with an odd n, the kicked arm is in the excited state between the pulses; with an even n, each pulse brings it back to g, and the closing pulse comes from the other laser, since it kicks an arm in g against the direction of the first pulse. `interaction_type = "Two_Photon"` gives Bragg pulses, or Raman pulses with `clock = True`.
+- `create_MZI(time, diamonds, N_LMT, k_eff, ..., direction = "Up")`: Q diamonds in a row with `N_LMT` photon momenta per pulse, driven by single photon pulses. It sets `clock_frequency = k_eff c`. With an odd `N_LMT`, the kicked arm is in the excited state between the pulses. With an even `N_LMT`, it is back in g after each pulse, and the last pulse comes from the other laser. With `direction = "Up"`, the light comes from the lower laser; with `"Down"`, it comes from the upper laser and the momentum transfers point down. The geometry of the [gravitational wave paper](Publications), with the laser at the top, corresponds to `"Down"`. For its Fig. 3, both directions give the same magnitude of the gravitational wave response.
 
 ## A custom geometry: the butterfly
 
@@ -115,7 +128,7 @@ phases = numerical_phases(interferometer = butterfly, initial_height = 0, initia
 
 Without the finite speed of light, the phase vanishes in the homogeneous field (-6e-32 rad with 1000 steps), see [Accuracy and validation](Accuracy-and-Validation#time-step).
 
-The butterfly is blind to g, but not to the light travel time: each pulse reaches the atoms later the higher they are. With `include_FSL_contribution = True` and `include_Doppler_effect = False`, this gives -6 k_eff g² T³ / c = -3.876 rad. With the default options, PHASE gives -3.869 rad.
+The butterfly is blind to g, but not to the light travel time: each pulse reaches the atoms later the higher they are. With `include_FSL_contribution = True` and `include_Doppler_effect = False`, this gives -6 k_eff g² T³ / c = -3.876 rad. With the default options, PHASE gives -3.876 rad as well: the Doppler tuning changes it by 5e-15 rad.
 
 ## What is checked
 
@@ -123,7 +136,8 @@ When you create a `LightPulse`:
 
 - the type,
 - `k_vector` is `[k_1, k_2]` for Bragg and Raman pulses and a number for single photon pulses,
-- the direction is `"Up"` or `"Down"` (upper or lower case), or `None`, which Bragg and Raman pulses need.
+- the direction is `"Up"` or `"Down"` (upper or lower case), or `None`, which Bragg and Raman pulses need,
+- the duration is positive.
 
 When you create an `Interferometer`:
 
@@ -132,4 +146,4 @@ When you create an `Interferometer`:
 - Bragg pulses keep the internal state, Raman pulses change it,
 - the light directions match the momentum transfer and the state changes.
 
-When you call `numerical_phases`, it checks that all pulses have the same k_eff and all Bragg and Raman pulses the same beams. With the finite speed of light, it also checks the single photon pulses: a light direction for every pulse, momentum transfer with every state change, `include_internal_state_changes = True` and k c = `clock_frequency`. In every calculation, it checks that both arms stay between the lasers and that the random phases of the noise models have one entry per line.
+When you call `numerical_phases`, it checks that all pulses have the same k_eff and all Bragg and Raman pulses the same beams. With the finite speed of light, it also checks the single photon pulses: a light direction for every pulse, momentum transfer with every state change, an odd number of photon momenta for an arm that changes its internal state and an even number for an arm that keeps it, `include_internal_state_changes = True` and k c = `clock_frequency`. When it splits the LMT pulses, it checks that at least one arm can start with the light direction of the pulse, that the duration of a Bragg pulse is longer than the light travel time 2 `baseline` / c, and that the split pulses fit into the interval to the next pulse. In every calculation, it checks that both arms stay between the lasers and that the random phases of the noise models have one entry per line.
