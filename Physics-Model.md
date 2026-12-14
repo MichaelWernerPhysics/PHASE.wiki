@@ -38,7 +38,7 @@ Laser phase noise and mirror jitter are added to the laser phase, see [Signals a
 
 ## Momentum kick
 
-The velocity kick of a pulse is ħ k_eff / m, corrected for the first and second order Doppler shift and, for an atom in the excited state, for its larger mass. Higher order relativistic corrections are not included. With `include_Doppler_effect = False`, the kick is ħ k_eff / m.
+The velocity kick of a pulse is ħ k_eff / m, corrected for the first and second order Doppler shift at the reference velocity of the pulse (see [Doppler tuning](#doppler-tuning)) and, for an atom in the excited state, for its larger mass. Higher order relativistic corrections are not included. With `include_Doppler_effect = False`, the kick is ħ k_eff / m.
 
 ## Finite speed of light
 
@@ -49,6 +49,8 @@ For a Raman MZI, this changes the measured g to g (1 - 3 (g T - v) / c), which t
 ## Doppler tuning
 
 With `include_Doppler_effect = True`, the laser of each pulse is tuned to the Doppler-shifted resonance of the moving atoms, and the kick contains the Doppler terms. Without it, the lasers have fixed frequencies and the kick is ħ k_eff / m.
+
+A pulse comes from one laser with one frequency, so all arms and both ensembles of a gradiometer share it. PHASE tunes pulse i to the reference velocity v_i = v_0 - g t_i at the nominal pulse time t_i. This uses the homogeneous g plus `add_gravity`, leaves out the recoils, and adds the relaunches of the earlier pulses (mean of both arms). From pulse to pulse, the frequency changes by k g T (chirp). The arms move with other velocities (by the recoil, the gravity gradient and the light travel time), so the laser is not exactly resonant with them, as in an experiment.
 
 ## Gravitational field
 
