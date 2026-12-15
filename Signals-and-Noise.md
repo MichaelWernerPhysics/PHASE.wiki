@@ -48,7 +48,7 @@ print(f"phase noise: {np.std(samples):.2e} rad")
 - Two-photon pulses absorb from laser 1 (the retro-reflected beam) and emit into laser 2 (the direct beam), two independent lasers with the same PSD: each pulse imprints p (φ₁(t₁) - φ₂(t₂)). Laser 2 is emitted 2 (z_atom - z_mirror) / c after laser 1, so it needs its own random phases (`random_phases_laser_noise_2`), and a `ValueError` points out if they are missing.
 - Read the number of lines through the module, `laser_noise.frequencies_and_noise`. `set_white_phase_noise` replaces this list, so a name imported with `from … import frequencies_and_noise` keeps the old one.
 - `numerical_phases` checks that there is one phase per line and raises a `ValueError` otherwise. Random phases of a noise source that is not in `interferometer.noise` are ignored, with a warning.
-- In a single photon gradiometer, both interferometers see the same pulses and the noise cancels in the difference (tutorial section 8, Graham et al. 2013). In a two-photon gradiometer, the noise of laser 1 cancels, but laser 2 is emitted at different times for both ensembles (2 Δz / c apart), so its noise remains.
+- In a single photon gradiometer, both interferometers see the same pulses and the noise cancels in the difference (tutorial section 8, Graham et al. 2013, [10.1103/PhysRevLett.110.171102](https://doi.org/10.1103/PhysRevLett.110.171102)). In a two-photon gradiometer, the noise of laser 1 cancels, but laser 2 is emitted at different times for both ensembles (2 Δz / c apart), so its noise remains.
 
 ## Mirror jitter
 
@@ -81,9 +81,9 @@ ggn_phase = total(numerical_phases(GGN_noise = ggn, **settings)) - reference
 
 | `model` | Situation | `type` | Spectrum | Reference |
 | --- | --- | --- | --- | --- |
-| `"underground"` | Interferometer in a vertical shaft. The depth below the surface is `z_offset - z` (`z_offset` of `numerical_phases`, default 10 m) | `"NLNM"`, `"NHNM"` | Peterson New Low/High Noise Model (1e-5 Hz to 10 Hz) | Badurina et al., PRD 107, 055002 (2023) |
-| `"seismic"` | Interferometer above ground, z is the height above the ground | `"NLNM"`, `"NHNM"` | as above | M. Reckermann et al., arXiv:2611.15874, App. A.3.1 |
-| `"atmospheric"` | Infrasound in the atmosphere, z is the height above the ground | `"low"`, `"high"` | Bowman et al. (2005) pressure spectra (0.034 Hz to 5.7 Hz) | Carlton et al., PRD 111, 082003 (2025); M. Reckermann et al., App. A.3.2 |
+| `"underground"` | Interferometer in a vertical shaft. The depth below the surface is `z_offset - z` (`z_offset` of `numerical_phases`, default 10 m) | `"NLNM"`, `"NHNM"` | Peterson New Low/High Noise Model (1e-5 Hz to 10 Hz), [10.3133/ofr93322](https://doi.org/10.3133/ofr93322) | Badurina et al., PRD 107, 055002 (2023), [10.1103/PhysRevD.107.055002](https://doi.org/10.1103/PhysRevD.107.055002) |
+| `"seismic"` | Interferometer above ground, z is the height above the ground | `"NLNM"`, `"NHNM"` | as above | M. Reckermann et al., arXiv:2611.15874, [10.48550/arXiv.2611.15874](https://doi.org/10.48550/arXiv.2611.15874), App. A.3.1 |
+| `"atmospheric"` | Infrasound in the atmosphere, z is the height above the ground | `"low"`, `"high"` | Bowman et al. (2005) pressure spectra (0.034 Hz to 5.7 Hz), [10.1029/2005GL022486](https://doi.org/10.1029/2005GL022486) | Carlton et al., PRD 111, 082003 (2025), [10.1103/PhysRevD.111.082003](https://doi.org/10.1103/PhysRevD.111.082003); M. Reckermann et al., [10.48550/arXiv.2611.15874](https://doi.org/10.48550/arXiv.2611.15874), App. A.3.2 |
 
 - `frequencies`: the mode frequencies in Hz. Each mode carries the noise power of its neighbourhood (half the distance to the neighbouring frequencies). Outside the range of the spectrum, the amplitude is zero.
 - `rng`: integer seed of the random mode phases. The same seed gives the same realization. Without a seed, the model draws one when it is created and keeps it.
