@@ -12,7 +12,7 @@ The action along each arm, divided by ħ:
 
 φ(z) is the potential energy per mass, e.g. φ(z) = g z - Γ z² / 2 for the model `"constant gradient"`. PHASE integrates along each time step of the trajectories: within a step, the atom moves on a parabola, and Simpson's rule on this parabola is exact in a homogeneous field. See [Accuracy and validation](Accuracy-and-Validation#time-step).
 
-With `include_internal_state_changes = True`, the Lagrangian also contains the rest energy, L / m = -c² + v² / 2 - φ(z), and the excited state has the larger mass m (1 + ħ ω / (m c²)) with ω = `clock_frequency`. An arm in the excited state therefore accumulates the extra phase -ω t_e, and the gravitational redshift of this term is included.
+With `include_internal_state_changes = True`, the Lagrangian also contains the rest energy, L / m = -c² + v² / 2 - φ(z), and the excited state has the larger mass m (1 + ħ ω / (m c²)) with ω = `clock_frequency`. An arm in the excited state therefore accumulates the extra phase -ω t_e, and the gravitational redshift of this term is included. The constant -c² is the same in both states and cancels between the arms, which end at the same time. PHASE leaves it out and integrates only the extra rest energy -ħ ω / m of the excited state: L / m = (1 + ħ ω / (m c²)) (v² / 2 - φ(z)) - ħ ω / m in the excited state and v² / 2 - φ(z) in the ground state. With the constant, the action of an arm of 5 s would be about -4.5e17 m²/s, and its 45 significant digits would end at 1.4e-18 rad of propagation phase.
 
 ## Separation phase
 
