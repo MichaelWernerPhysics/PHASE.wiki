@@ -126,7 +126,7 @@ phases = numerical_phases(interferometer = butterfly, initial_height = 0, initia
                           include_FSL_contribution = False, include_Doppler_effect = False)
 ```
 
-Without the finite speed of light, the phase vanishes in the homogeneous field (-6e-32 rad with 1000 steps), see [Accuracy and validation](Accuracy-and-Validation#time-step).
+Without the finite speed of light, the phase vanishes in the homogeneous field (1e-31 rad with 1000 steps, the rounding of the 45 digits), see [Accuracy and validation](Accuracy-and-Validation#time-step).
 
 The butterfly is blind to g, but not to the light travel time: each pulse reaches the atoms later the higher they are. With `include_FSL_contribution = True` and `include_Doppler_effect = False`, this gives -6 k_eff g² T³ / c = -3.876 rad. With the default options, PHASE gives -3.876 rad as well: the Doppler tuning changes it by 5e-15 rad.
 
