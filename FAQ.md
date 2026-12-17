@@ -56,7 +56,8 @@ The default of 1000 steps per pulse separation resolves the gradient, finite spe
 
 ## I lose precision in parallel runs
 
-The 45-digit precision of the `decimal` module is set per thread. In a thread pool, set `decimal.getcontext().prec = 45` in every worker, or use processes.
+Not since PHASE 0.2.0: `numerical_phases` and its wrappers compute with 45 digits in a local `decimal` context, also in worker threads, and leave your own context unchanged.
+Before 0.2.0, `import phase` set the precision per thread, and a thread pool needed `decimal.getcontext().prec = 45` in every worker.
 
 ## Does PHASE run on GPUs or clusters?
 

@@ -1,8 +1,9 @@
 ## Numerical precision
 
-`import phase` sets the precision of Python's `decimal` context to 45 significant digits. All phases and trajectories are computed with it, so tiny effects remain visible next to a total phase of 1e8 rad.
+`numerical_phases` and its wrappers compute with 45 significant digits in a local `decimal` context. All phases and trajectories are computed with it, so tiny effects remain visible next to a total phase of 1e8 rad.
 
-- The precision belongs to the thread. New threads start with Python's default of 28 digits. In a thread pool, set `decimal.getcontext().prec = 45` in every worker, or use processes instead: each process imports PHASE and gets 45 digits.
+- The local context also holds in worker threads, and your own `decimal` context stays unchanged. Your own arithmetic on the results runs at your precision (28 digits by default), and its rounding error is far below the discretization error.
+- Before PHASE 0.2.0, `import phase` set the precision of the global context, so new threads started with Python's default of 28 digits.
 - Floats keep their binary rounding error when they are converted. Use `Decimal("0.1")` instead of `0.1` if the last digits matter.
 - The noise models, the gravity gradient noise and the test masses are evaluated with numpy in double precision. Their contributions are accurate to about 1e-16 of their own size.
 
