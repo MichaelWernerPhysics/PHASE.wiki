@@ -2,7 +2,7 @@ PHASE computes the phase shifts of light-pulse atom interferometers numerically.
 
 The [README](https://github.com/MichaelWernerPhysics/PHASE#readme) gives the overview and a quickstart. This wiki goes into the details: how to describe an interferometer, what every option of `numerical_phases` does, which physics is in the model, and how accurate the results are.
 
-This wiki describes PHASE **0.1.0**.
+This wiki describes PHASE **0.2.0**.
 
 ## Getting started
 
