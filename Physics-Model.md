@@ -4,6 +4,8 @@ PHASE treats each arm of the interferometer as a classical trajectory and each l
 
 `numerical_phases` returns them in this order. Their sum is the measured phase.
 
+PHASE is only designed for closed interferometers: both arms end with the same momentum and, for the nominal pulse times t_i, at the same height (without gravity gradients). With the difference n_i of the momentum transfers of pulse i to the upper and the lower arm, Σ n_i = 0 and Σ n_i t_i = 0. Examples are the Mach-Zehnder, the butterfly and the multi-diamond interferometer. Open sequences are not modeled completely, see [What is not modelled](#what-is-not-modelled).
+
 ## Propagation phase
 
 The action along each arm, divided by ħ:
@@ -16,11 +18,11 @@ With `include_internal_state_changes = True`, the Lagrangian also contains the r
 
 ## Separation phase
 
-If the arms do not end at the same height, the interferometer is open. The separation phase is
+In a closed interferometer, a small separation of the arms remains at the detection, e.g. from gravity gradients or the finite speed of light. The separation phase is
 
 Δφ_separation = (m / ħ) v̄ (z_lower - z_upper)
 
-at the detection, with the mean final velocity v̄ of both arms. It vanishes for a closed interferometer.
+at the detection, with the mean final velocity v̄ of both arms. It vanishes if both arms end at the same height.
 
 ## Laser phase
 
@@ -40,7 +42,7 @@ Laser phase noise and mirror jitter are added to the laser phase, see [Signals a
 
 The lasers run continuously. With `include_internal_state_changes = True`, the photon that changes the internal state carries the phase of the laser carrier at its emission, -ω t_emission, zero at t = 0: absorption adds it, stimulated emission subtracts it. The frequency is that of the light, ω = k c for single photon pulses and ω_1 - ω_2 = (k_1 - k_2) c for the two beams of a Raman pulse. The lower and the upper laser share the carrier phase. The Doppler tuning and the detuning are offsets that start with zero phase at each pulse, as for a frequency that is set anew for every pulse; a phase continuous chirp would cancel the gravity signal, as in a chirped gravimeter.
 
-For a laser on resonance, ω = ω_0 = `clock_frequency`, the carrier phases of the emissions cancel the internal phase -ω_0 t_e of the excited state for any timing of the pulses, also in open interferometers with unequal pulse separations. This is the continuous laser of Antoine and Bordé, Phys. Lett. A 306, 277 (2003), [10.1016/S0375-9601(02)01625-0](https://doi.org/10.1016/S0375-9601%2802%2901625-0), Eq. (19), and Wolf et al., Class. Quantum Grav. 28, 145017 (2011), [10.1088/0264-9381/28/14/145017](https://doi.org/10.1088/0264-9381/28/14/145017), Eq. (2.20), which gives (ω_0 - ω) (T_2 - T_1) for a Mach-Zehnder interferometer with the pulse separations T_1 and T_2. Raman beams `[k_eff / 2, k_eff / 2]` have ω_1 = ω_2: they are off resonance by ω_0, and an open Raman interferometer keeps ω_0 (T_2 - T_1). A resonant pair has k_1 - k_2 = ω_0 / c. In a closed interferometer, the carrier phases cancel anyway. Without `include_internal_state_changes`, neither the internal phase nor the carrier phase enters.
+In a closed interferometer, the carrier phases cancel. For a laser on resonance, ω = ω_0 = `clock_frequency`, they also cancel the internal phase -ω_0 t_e of the excited state for any timing of the pulses. This is the continuous laser of Antoine and Bordé, Phys. Lett. A 306, 277 (2003), [10.1016/S0375-9601(02)01625-0](https://doi.org/10.1016/S0375-9601%2802%2901625-0), Eq. (19), and Wolf et al., Class. Quantum Grav. 28, 145017 (2011), [10.1088/0264-9381/28/14/145017](https://doi.org/10.1088/0264-9381/28/14/145017), Eq. (2.20), which gives (ω_0 - ω) (T_2 - T_1) for a Mach-Zehnder interferometer with the pulse separations T_1 and T_2. Raman beams `[k_eff / 2, k_eff / 2]` have ω_1 = ω_2 and are off resonance by ω_0; a resonant pair has k_1 - k_2 = ω_0 / c. Both only show in open interferometers, which PHASE does not model completely (see [What is not modelled](#what-is-not-modelled)). Without `include_internal_state_changes`, neither the internal phase nor the carrier phase enters.
 
 Until December 2026, the laser phase was zero at every emission, and an open clock interferometer kept ω_0 (T_2 - T_1) (4e4 rad for 1 µs at ω_0 = 2π · 6.8 GHz).
 
@@ -88,6 +90,7 @@ Heights z point upwards. g, Γ and `clock_frequency` refer to z = 0: an atom in 
 
 ## What is not modelled
 
+- Open interferometers, such as a Ramsey sequence or a Mach-Zehnder interferometer with unequal pulse separations: the detuning of a pulse starts with zero phase at each emission, and PHASE computes the phase of a single pair of trajectories, while the phase of an open interferometer depends on the initial velocity (k v_0 (T_2 - T_1) for a Mach-Zehnder interferometer), which washes out the contrast of a thermal cloud.
 - Rotations (Sagnac and Coriolis terms), the Eötvös effect, transverse motion and wavefront aberrations: PHASE is one-dimensional. Planned with trajectories in three dimensions.
 - Finite pulse durations, Rabi dynamics, populations and contrast: PHASE returns phases only. Planned: box pulses first, then arbitrary pulse shapes.
 - Mirror jitter in single photon pulses.

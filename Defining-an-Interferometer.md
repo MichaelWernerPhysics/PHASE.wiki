@@ -1,5 +1,7 @@
 An `Interferometer` is a sequence of P laser pulses. Between the pulses, each of the two arms is in a definite momentum state and internal state. PHASE describes both arms by lists over the **segments**: before the first pulse, between consecutive pulses and after the last pulse. That makes P + 1 segments.
 
+PHASE is only designed for closed interferometers: both arms end with the same momentum and, for the nominal pulse times, at the same height (see [Physics model](Physics-Model)).
+
 ## The Mach-Zehnder interferometer, written out
 
 A beam splitter at t = 0, a mirror at T and a beam splitter at 2T:
@@ -60,7 +62,7 @@ Each pulse is a `LightPulse(type, k_vector, direction = None, detuning = 0, dura
 | `detuning` | Dimensionless detuning δ, see below. Default 0 |
 | `duration` | Minimum time between two pulses in s, default 1 µs. Only used for the split pulses of LMT with the finite speed of light, see below |
 
-**Two-photon pulses** (`"Bragg"` and `"Raman"`) need the k-vectors of both beams, `k_vector = [k_1, k_2]`, with k_eff = k_1 + k_2. The light comes from the upper laser, is reflected at the mirror at `lower_laser_height`, and the pulse reaches the atoms with the reflected beam. `k_1` is the retro-reflected beam, which also carries the mirror jitter. For a Raman transition with two beams of nearly equal wavelength, `[k_eff / 2, k_eff / 2]` is a good choice for closed interferometers. The k-vectors also set the frequency difference ω_1 - ω_2 = (k_1 - k_2) c, whose phase accumulates with internal states (see [Physics model](Physics-Model#carrier-phase)): `[k_eff / 2, k_eff / 2]` is off resonance by `clock_frequency`, which shows in open interferometers (unequal pulse separations) as `clock_frequency` (T_2 - T_1). For a resonant pair, take k_1 - k_2 = `clock_frequency` / c. Bragg pulses keep the internal state of both arms, Raman pulses change it in at least one arm.
+**Two-photon pulses** (`"Bragg"` and `"Raman"`) need the k-vectors of both beams, `k_vector = [k_1, k_2]`, with k_eff = k_1 + k_2. The light comes from the upper laser, is reflected at the mirror at `lower_laser_height`, and the pulse reaches the atoms with the reflected beam. `k_1` is the retro-reflected beam, which also carries the mirror jitter. For a Raman transition with two beams of nearly equal wavelength, `[k_eff / 2, k_eff / 2]` is a good choice for closed interferometers. The k-vectors also set the frequency difference ω_1 - ω_2 = (k_1 - k_2) c, whose phase accumulates with internal states and cancels in closed interferometers (see [Physics model](Physics-Model#carrier-phase)). Bragg pulses keep the internal state of both arms, Raman pulses change it in at least one arm.
 
 **Single photon pulses** (`"Single_Photon"`) take a single k-vector. With the finite speed of light (the default of `numerical_phases`), every single photon pulse needs its light `direction`:
 
