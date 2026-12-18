@@ -11,19 +11,22 @@
 
 `time_discretization = n` splits every pulse separation into n steps (default 1000).
 
-- **Trajectories:** exact in a homogeneous field, first order in the time step with a gradient or test masses.
-- **Propagation phase:** PHASE integrates the Lagrangian along each step: the atom moves on a parabola within the step, and Simpson's rule on this parabola is exact in a homogeneous field and of fourth order otherwise. The phase is computed along the numerical trajectories, so with a gradient or test masses it inherits their first order error, see the gravity gradient term in the table below.
+- **Trajectories:** exact in a homogeneous field, second order in the time step with a gradient or test masses (velocity Verlet: the height moves with the acceleration at the start of each step, the velocity with the mean of the accelerations at both ends).
+- **Propagation phase:** PHASE integrates the Lagrangian along each step: the atom moves on a parabola within the step, and Simpson's rule on this parabola is exact in a homogeneous field and of fourth order otherwise. The phase is computed along the numerical trajectories, so with a gradient or test masses it inherits their second order error, see the gravity gradient term in the table below.
 
 With the default of 1000 steps, the results hardly depend on the number of steps:
 
 | Case | 1000 steps | 2000 steps |
 | --- | --- | --- |
 | [Butterfly](Defining-an-Interferometer#a-custom-geometry-the-butterfly), T = 0.5 s, homogeneous field, without the finite speed of light (exact: 0) | 1e-31 rad | -4e-32 rad |
-| Gravity gradient term of a Raman MZI, against an exact calculation | 2.4e-9 | 1.2e-9 |
+| Gravity gradient term of a Bragg MZI (T = 1 s, v0 = 0, 283 rad), relative error against an exact calculation | 1.8e-12 | 4.4e-13 |
+| The same MZI: error of the propagation and of the kick phase (opposite signs, they cancel in the total) | 4.1e-5 rad | 1.0e-5 rad |
 | Finite speed of light correction, Raman MZI (tutorial section 3) | 1.549524985582e1 rad | 1.549524985582e1 rad |
 | Test mass signal (tutorial section 9) | -1.681805826e-3 rad | -1.681805826e-3 rad |
 
 To check the convergence for a new geometry or a very local potential, compare the results for n and 2n steps.
+
+Up to PHASE 0.2.0, the velocity of each step used only the acceleration at the end of the step (semi-implicit Euler). This made the trajectories and all three phase parts first order in the time step: In the Bragg MZI of the table, the propagation and the kick phase were each off by 0.24 rad and the separation phase by 0.49 rad at 1000 steps, cancelling to 5e-7 rad (2e-9 of the gradient term).
 
 Until November 2026, PHASE summed the Lagrangian at the end points of the steps instead. That was first order in the time step: The error was large for each arm and only cancelled between the arms in symmetric geometries such as the Mach-Zehnder interferometer. For the butterfly, 2 k_eff g T² / n remained (7.9e4 rad for 1000 steps), and the finite speed of light correction, the gravity gradient term and test mass signals were off by 7e-4 to 1e-2 without the extrapolation 2 φ(2n) - φ(n).
 

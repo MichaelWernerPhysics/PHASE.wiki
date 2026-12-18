@@ -52,7 +52,7 @@ That is expected. Both interferometers of a single photon gradiometer see the sa
 
 ## How many time steps do I need?
 
-The default of 1000 steps per pulse separation resolves the gradient, finite speed of light and test mass terms to about 1e-9 (relative). For a new geometry or a very local potential, compare the results for n and 2n steps, see [Accuracy and validation](Accuracy-and-Validation#time-step).
+The default of 1000 steps per pulse separation resolves the gravity gradient term to about 1e-12 and the finite speed of light and test mass terms to about 1e-9 (relative). For a new geometry or a very local potential, compare the results for n and 2n steps, see [Accuracy and validation](Accuracy-and-Validation#time-step).
 
 ## I lose precision in parallel runs
 

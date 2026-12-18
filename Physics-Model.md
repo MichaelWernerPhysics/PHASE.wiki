@@ -78,7 +78,7 @@ plus the optional contributions:
 - tungsten test masses at `tungsten_positions`,
 - gravity gradient noise (`GGN_noise`).
 
-The trajectories are integrated in steps of length dt: z → z + v dt - g(z) dt² / 2 and v → v - g(z') dt, with the height z' at the end of the step. In a homogeneous field this is exact, otherwise first order in dt, and the phase inherits this first order error (see [Accuracy and validation](Accuracy-and-Validation#time-step)). The gravity gradient noise enters only the potential, not the trajectories, i.e. to first order in the noise.
+The trajectories are integrated in steps of length dt with the velocity Verlet method: z → z' = z + v dt - g(z) dt² / 2 and v → v - (g(z) + g(z')) dt / 2, with the height z' at the end of the step. In a homogeneous field this is exact, otherwise second order in dt, and the phase inherits this second order error (see [Accuracy and validation](Accuracy-and-Validation#time-step)). Up to PHASE 0.2.0, the velocity used only g(z'), which was first order in dt. The gravity gradient noise enters only the potential, not the trajectories, i.e. to first order in the noise.
 
 ## Gravitational waves
 
