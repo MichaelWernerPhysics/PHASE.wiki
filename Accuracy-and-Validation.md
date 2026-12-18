@@ -37,13 +37,13 @@ On an Apple silicon Mac, for a Mach-Zehnder interferometer with T = 1 s:
 | Configuration | Time |
 | --- | --- |
 | 1000 steps, without the finite speed of light | 0.02 s |
-| 1000 steps, with the finite speed of light | 0.03 s |
-| 2000 steps, with the finite speed of light | 0.05 s |
+| 1000 steps, with the finite speed of light | 0.02 s |
+| 2000 steps, with the finite speed of light | 0.04 s |
 | with gravity gradient noise (10 modes) | 0.13 s |
 | with a test mass | 0.5 s |
-| Bragg LMT with n = 10 and n = 100, with the finite speed of light (split pulses) | 0.2 s and 1.9 s |
+| Bragg LMT with n = 10 and n = 100, with the finite speed of light (split pulses) | 0.03 s and 0.15 s |
 
-The whole tutorial runs in about six seconds.
+The whole tutorial runs in about five seconds.
 
 ## Comparison with analytic results
 

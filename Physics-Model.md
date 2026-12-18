@@ -54,7 +54,7 @@ A single photon pulse transfers the momentum of the light, ħ k_i for the photon
 
 ## Finite speed of light
 
-With `include_FSL_contribution = True`, the light travels on the rays z = z_laser ± c t. PHASE finds the moment each pulse reaches each arm by stepping along the light ray with step sizes from 1e-9 s down to 1e-37 s, while the atom moves on. The two arms interact with the same pulse at different times. For two-photon pulses, the light travels from the upper laser down to the mirror and back up to the atoms.
+With `include_FSL_contribution = True`, the light travels on the rays z = z_laser ± c t. PHASE finds the moment each pulse reaches each arm as the root of a quadratic equation. During the light travel time, the atom moves with the accelerations at the start, in the middle and at the end of its path, so its motion is exact in a homogeneous field and accurate to 1e-43 m over 200 m of light path in the Earth's gravity gradient. The photon meets the atom at the point where PHASE places it. The two arms interact with the same pulse at different times. For two-photon pulses, the light travels from the upper laser down to the mirror and back up to the atoms.
 
 For a Raman MZI, this changes the measured g to g (1 - 3 (g T - v) / c), which the tutorial reproduces (section 3).
 
