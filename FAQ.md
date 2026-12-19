@@ -36,7 +36,7 @@ A Raman MZI with T = 1 s has a phase of -1.6e8 rad, that is -k_eff g T². Effect
 
 ## My gravitational wave has no effect
 
-Gravitational waves act through the light travel time. Keep `include_FSL_contribution = True` (the default).
+Gravitational waves act through the light travel time. Keep `include_FSL_contribution = True` (the default). Up to PHASE 0.2.0, Bragg and Raman interferometers showed almost no response (1e-11 of the signal), see [Physics model](Physics-Model#gravitational-waves).
 
 ## My laser phase noise or mirror jitter has no effect
 

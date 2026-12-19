@@ -18,7 +18,7 @@ gw = GravWave(frequency = 0.5, strain = 1e-15)            # h(t) = h sin(2π f t
 response = total(numerical_phases(gw = gw, **settings)) - reference
 ```
 
-The wave stretches the baseline and changes the light travel times (see [Physics model](Physics-Model#gravitational-waves)). It needs `include_FSL_contribution = True`, the default. `absolute_time_offset` moves the sequence along the wave. The response is linear in the strain: the tutorial finds the ratio 2.000000 for h = 2e-15 and 1e-15.
+The wave stretches the baseline and changes the light travel times (see [Physics model](Physics-Model#gravitational-waves)). It needs `include_FSL_contribution = True`, the default. `absolute_time_offset` moves the sequence along the wave. Single photon and two-photon pulses both respond. A single Bragg or Raman interferometer measures the stretched height of the atoms above the retro-reflection mirror, so its response depends on `lower_laser_height`; in a gradiometer, the mirror cancels. The response is linear in the strain: the tutorial finds the ratio 2.000000 for h = 2e-15 and 1e-15.
 
 ## Laser phase noise
 

@@ -96,7 +96,15 @@ The trajectories are integrated in steps of length dt with the velocity Verlet m
 
 ## Gravitational waves
 
-A `GravWave` has the strain h(t) = h sin(2π f t + φ₀). It stretches the baseline: when PHASE computes the travel time of a pulse, the heights of both lasers and of the atom are scaled by (1 + h(t) / 2). This changes the arrival times of the light and hence, for single photon transitions, the time in the excited state. The effect needs `include_FSL_contribution = True`.
+A `GravWave` has the strain h(t) = h sin(2π f t + φ₀). It stretches the baseline: when PHASE computes the travel time of a pulse, the heights of both lasers and of the atom are scaled by (1 + h(t) / 2). This changes the arrival times of the light. The effect needs `include_FSL_contribution = True`.
+
+**Single photon pulses.** The atom keeps the photon energy until the next pulse, so the arrival times change the time in the excited state. The signal is in the propagation phase.
+
+**Two-photon pulses.** The atom gives the photon energy back to laser 2 at once and keeps only ħ (ω_1 - ω_2). The signal is in the laser phase instead: the wave stretches the delay of laser 2 to 2 (z - z_mirror) (1 + h / 2) / c, and with it the phase of laser 2 at its emission (see [Laser phase](#laser-phase)). Each pulse measures the stretched height of the atom above the mirror. To leading order, a single interferometer responds with (k_eff / 2) Σ n_i (z_i - z_mirror) h(t_i), with the mean height z_i of both arms at pulse i, so its response depends on the position of the mirror. In a gradiometer, the mirror cancels: with the distance L between the ensembles, the response is (k_eff L / 2) Σ n_i h(t_i), i.e. 2 k_eff h L for a Mach-Zehnder interferometer on resonance (f = 1 / (2T), strain maximal at the pulses), as for single photon pulses.
+
+For Raman pulses with k_1 ≠ k_2, the atom is excited when laser 1 arrives, after the way via the mirror. The propagation phase then carries the share (k_1 - k_2) / k_eff of the signal (8.8e-6 for the 6.8 GHz transition of Rubidium). A single interferometer also responds with (k_1 - k_2) B / 2 · Σ n_i h(t_i), with the baseline B between the upper laser and the mirror. This term cancels in a gradiometer.
+
+Up to PHASE 0.2.0, the laser phase of two-photon pulses used the height above the mirror without the wave, and Bragg and Raman gradiometers responded with only 1e-11 of 2 k_eff h L.
 
 ## Coordinates
 
