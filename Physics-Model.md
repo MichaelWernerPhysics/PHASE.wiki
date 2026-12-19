@@ -32,15 +32,17 @@ At each pulse, an arm that receives the momentum transfer Δp (in units of ħ k)
 - light travelling up: from the lower laser,
 - two-photon pulses: from the retro-reflection mirror.
 
-With Doppler tuning, k changes from pulse to pulse. Measuring the height from the laser then keeps the phase independent of the choice of the origin z = 0.
+With Doppler tuning, k of a single photon pulse changes from pulse to pulse. Measuring the height from the laser then keeps the phase independent of the choice of the origin z = 0.
 
 For single photon transitions, the photon that changes the internal state imprints the phase of the light, with the wave number k_i = ω_i / c of the Doppler tuned laser (see [Doppler tuning](#doppler-tuning)). With the finite speed of light, the light carries the laser phase from the emission to the atom: along the light ray, k_i (z - z_laser) - ω_i (t - t_emission) = 0. The spatial part and the travel time cancel exactly, the photon imprints the laser phase of its emission time (see [Carrier phase](#carrier-phase)), and the signal comes from the different times the arms spend in the excited state (Graham et al., PRL 110, 171102 (2013), [10.1103/PhysRevLett.110.171102](https://doi.org/10.1103/PhysRevLett.110.171102)). An LMT pulse is then split into one single photon pulse per photon momentum (see [Finite speed of light](#finite-speed-of-light)), and each photon changes the internal state. Without the finite speed of light, the further photon momenta of an LMT pulse are pairs of counter-propagating photons: one absorbed from one laser, one emitted into the other. They keep the laser phase k (z - z_middle), with the middle z_middle between both lasers.
+
+A two-photon pulse absorbs from laser 1 (the retro-reflected beam, k_1) and emits into laser 2 (the direct beam, k_2), with k_eff = k_1 + k_2. Both lasers run on fixed frequencies ω_j = k_j c, and the pulse imprints the phase of each laser at its own emission: p (φ_1(t_1) - φ_2(t_2)) with φ_j(t) = -ω_j t and the momentum transfer p. Both beams have to meet at the atom. Laser 1 takes the way via the mirror and laser 2 the direct way, so laser 2 is emitted later by 2 (z - z_mirror) / c. For the height z and the time t at which the light reaches the atom, this is the phase p [k_eff (z - z_mirror) - (ω_1 - ω_2) t], up to a constant that cancels in a closed interferometer. The part of -p (ω_1 - ω_2) t up to the emission of the pulse is the [carrier phase](#carrier-phase). The laser phase of two-photon pulses does not see the Doppler tuning, see [Doppler tuning](#doppler-tuning).
 
 Laser phase noise and mirror jitter are added to the laser phase, see [Signals and noise](Signals-and-Noise).
 
 ### Carrier phase
 
-The lasers run continuously. With `include_internal_state_changes = True`, the photon that changes the internal state carries the phase of the laser carrier at its emission, -ω t_emission, zero at t = 0: absorption adds it, stimulated emission subtracts it. The frequency is that of the light, ω = k c for single photon pulses and ω_1 - ω_2 = (k_1 - k_2) c for the two beams of a Raman pulse. The lower and the upper laser share the carrier phase. The Doppler tuning and the detuning are offsets that start with zero phase at each pulse, as for a frequency that is set anew for every pulse; a phase continuous chirp would cancel the gravity signal, as in a chirped gravimeter.
+The lasers run continuously. With `include_internal_state_changes = True`, the photon that changes the internal state carries the phase of the laser carrier at its emission, -ω t_emission, zero at t = 0: absorption adds it, stimulated emission subtracts it. The frequency is that of the light, ω = k c for single photon pulses and ω_1 - ω_2 = (k_1 - k_2) c for the two beams of a Raman pulse. The lower and the upper laser share the carrier phase. The Doppler tuning and the detuning are offsets that start with zero phase at the emission of each beam, as for a frequency that is set anew for every pulse, so the carrier phase does not contain them. A phase continuous chirp would instead cancel the gravity signal, as in a chirped gravimeter (see [Doppler tuning](#doppler-tuning)).
 
 In a closed interferometer, the carrier phases cancel. For a laser on resonance, ω = ω_0 = `clock_frequency`, they also cancel the internal phase -ω_0 t_e of the excited state for any timing of the pulses. This is the continuous laser of Antoine and Bordé, Phys. Lett. A 306, 277 (2003), [10.1016/S0375-9601(02)01625-0](https://doi.org/10.1016/S0375-9601%2802%2901625-0), Eq. (19), and Wolf et al., Class. Quantum Grav. 28, 145017 (2011), [10.1088/0264-9381/28/14/145017](https://doi.org/10.1088/0264-9381/28/14/145017), Eq. (2.20), which gives (ω_0 - ω) (T_2 - T_1) for a Mach-Zehnder interferometer with the pulse separations T_1 and T_2. Raman beams `[k_eff / 2, k_eff / 2]` have ω_1 = ω_2 and are off resonance by ω_0; a resonant pair has k_1 - k_2 = ω_0 / c. Both only show in open interferometers, which PHASE does not model completely (see [What is not modelled](#what-is-not-modelled)). Without `include_internal_state_changes`, neither the internal phase nor the carrier phase enters.
 
@@ -48,13 +50,13 @@ Until December 2026, the laser phase was zero at every emission, and an open clo
 
 ## Momentum kick
 
-The velocity kick of a two-photon pulse is ħ k_eff / m, corrected for the first and second order Doppler shift at the reference velocity of the pulse (see [Doppler tuning](#doppler-tuning)) and, for an atom in the excited state, for its larger mass. Higher order relativistic corrections are not included. With `include_Doppler_effect = False`, the kick is ħ k_eff / m.
+The velocity kick of a two-photon pulse is ħ k_eff / m per photon momentum, with the larger mass m (1 + ħ ω / (m c²)) for an atom in the excited state. It does not depend on the Doppler tuning (see [Doppler tuning](#doppler-tuning)). Higher order relativistic corrections are not included.
 
 A single photon pulse transfers the momentum of the light, ħ k_i for the photon that changes the internal state and ħ k for each LMT pair. The momentum m v of the atom is conserved while its mass changes from m to m' (m (1 + ħ ω / (m c²)) in the excited state): v' = (m v + ħ k_i) / m'. For an atom that moves with the reference velocity of the pulse, the Doppler shift of k_i and the change of the mass cancel to first order, and the kick is ħ k / m'.
 
 ## Finite speed of light
 
-With `include_FSL_contribution = True`, the light travels on the rays z = z_laser ± c t. PHASE finds the moment each pulse reaches each arm as the root of a quadratic equation. During the light travel time, the atom moves with the accelerations at the start, in the middle and at the end of its path, so its motion is exact in a homogeneous field and accurate to 1e-43 m over 200 m of light path in the Earth's gravity gradient. The photon meets the atom at the point where PHASE places it. The two arms interact with the same pulse at different times. For two-photon pulses, the light travels from the upper laser down to the mirror and back up to the atoms.
+With `include_FSL_contribution = True`, the light travels on the rays z = z_laser ± c t. PHASE finds the moment each pulse reaches each arm as the root of a quadratic equation. During the light travel time, the atom moves with the accelerations at the start, in the middle and at the end of its path, so its motion is exact in a homogeneous field and accurate to 1e-43 m over 200 m of light path in the Earth's gravity gradient. The photon meets the atom at the point where PHASE places it. The two arms interact with the same pulse at different times. For two-photon pulses, laser 1 travels from the upper laser down to the mirror and back up to the atoms, and laser 2 from the upper laser straight down to them.
 
 For a Raman MZI, this changes the measured g to g (1 - 3 (g T - v) / c), which the tutorial reproduces (section 3).
 
@@ -62,9 +64,21 @@ With the finite speed of light, PHASE splits a pulse with n > 1 photon momenta (
 
 ## Doppler tuning
 
-With `include_Doppler_effect = True`, the laser of each pulse is tuned to the Doppler-shifted resonance of the moving atoms, and the kick contains the Doppler terms. Without it, the lasers have fixed frequencies and the kick is ħ k_eff / m.
+In an experiment, the lasers are tuned from pulse to pulse to stay on resonance with the falling atoms. In PHASE, each laser runs on its fixed frequency and is tuned only right at the emission of a pulse. `include_Doppler_effect = True` switches this tuning on. It acts on single photon pulses only.
 
-A pulse comes from one laser with one frequency, so all arms and both ensembles of a gradiometer share it. PHASE tunes pulse i to the reference velocity v_i = v_0 - g t_i at the nominal pulse time t_i. This uses the homogeneous g plus `add_gravity`, leaves out the recoils, and adds the relaunches of the earlier pulses (mean of both arms). From pulse to pulse, the frequency changes by k g T (chirp). The arms move with other velocities (by the recoil, the gravity gradient and the light travel time), so the laser is not exactly resonant with them, as in an experiment.
+### Single photon pulses
+
+A pulse comes from one laser with one frequency, so all arms and both ensembles of a gradiometer share it. PHASE tunes pulse i to the reference velocity v_i = v_0 - g t_i at the nominal pulse time t_i: the light has the wave number k_i = k (1 + s v_i / c), with s = +1 for light travelling up and -1 for light travelling down. This uses the homogeneous g plus `add_gravity`, leaves out the recoils, and adds the relaunches of the earlier pulses (mean of both arms). From pulse to pulse, the frequency changes by k g T (chirp). The arms move with other velocities (by the recoil, the gravity gradient and the light travel time), so the laser is not exactly resonant with them, as in an experiment. The tuned k_i enters the [laser phase](#laser-phase) and the [momentum kick](#momentum-kick). Without `include_Doppler_effect`, k_i = k.
+
+### Two-photon pulses
+
+The laser phase does not see the tuning. Up to its emission, each laser has accumulated its phase with the fixed frequency ω_j = k_j c, and the tuning at the emission acts for no time. The light carries this phase to the atoms, so a pulse imprints the phase of each untuned laser at its own emission (see [Laser phase](#laser-phase)), with k_1 and k_2 as given in the `LightPulse`. Bragg and Raman interferometers therefore give the same phase with and without `include_Doppler_effect`.
+
+These are the fixed laser frequencies of Dimopoulos et al., Phys. Rev. D 78, 042003 (2008), [10.1103/PhysRevD.78.042003](https://doi.org/10.1103/PhysRevD.78.042003), who keep the frequencies the same for all pulses and note that an experiment has to tune them. The tuning would also change the momentum of the two photons by ħ (k_1 - k_2) v_i / c, which is zero for Bragg pulses. PHASE leaves this out: the kick is ħ k_eff / m.
+
+A phase continuous chirp, as in a gravimeter, is not modelled. There, the chirp rate compensates the gravity signal -k_eff g T² (Kasevich and Chu, Appl. Phys. B 54, 321 (1992), [10.1007/BF00325375](https://doi.org/10.1007/BF00325375)), and the finite speed of light terms of the order v / c depend on the chirp of each beam (Tan et al., Phys. Rev. A 94, 013612 (2016), [10.1103/PhysRevA.94.013612](https://doi.org/10.1103/PhysRevA.94.013612)).
+
+Up to PHASE 0.2.0, the laser phase of a two-photon pulse was that of tuned lasers, as in Werner et al., Phys. Rev. D 109, 022008 (2024), [10.1103/PhysRevD.109.022008](https://doi.org/10.1103/PhysRevD.109.022008), Eqs. (34) and (D10): a plane wave with the tuned frequency and wave number for each pulse, with its phase fixed at the mirror. With `include_Doppler_effect = True`, this changed the phase of a Bragg MZI with T = 1 s by 5e-7 rad (launched with v_0 = g T) and, with the finite speed of light, that of a Raman MZI with a resonant pair of beams (k_1 - k_2 = ω_0 / c) by 1.4e-4 rad (v_0 = 0, mirror 30 m below the launch height). The size depends on the launch velocity and, for the resonant pair, on the height of the mirror. The laser phase of an atom in the excited state also contained its larger mass (3e-8 rad for a Raman MZI with T = 1 s).
 
 ## Gravitational field
 
@@ -90,9 +104,10 @@ Heights z point upwards. g, Γ and `clock_frequency` refer to z = 0: an atom in 
 
 ## What is not modelled
 
-- Open interferometers, such as a Ramsey sequence or a Mach-Zehnder interferometer with unequal pulse separations: the detuning of a pulse starts with zero phase at each emission, and PHASE computes the phase of a single pair of trajectories, while the phase of an open interferometer depends on the initial velocity (k v_0 (T_2 - T_1) for a Mach-Zehnder interferometer), which washes out the contrast of a thermal cloud.
+- Open interferometers, such as a Ramsey sequence or a Mach-Zehnder interferometer with unequal pulse separations: the Doppler tuning and the detuning of a pulse start with zero phase at each emission, and PHASE computes the phase of a single pair of trajectories, while the phase of an open interferometer depends on the initial velocity (k v_0 (T_2 - T_1) for a Mach-Zehnder interferometer), which washes out the contrast of a thermal cloud.
 - Rotations (Sagnac and Coriolis terms), the Eötvös effect, transverse motion and wavefront aberrations: PHASE is one-dimensional. Planned with trajectories in three dimensions.
 - Finite pulse durations, Rabi dynamics, populations and contrast: PHASE returns phases only. Planned: box pulses first, then arbitrary pulse shapes.
 - Mirror jitter in single photon pulses.
+- Phase continuous frequency chirps of Bragg and Raman beams, as in gravimeters, see [Doppler tuning](#doppler-tuning).
 
 Details are in the [README](https://github.com/MichaelWernerPhysics/PHASE#known-limitations), the planned work on the [roadmap](Home#roadmap).

@@ -52,7 +52,7 @@ print(f"phase noise: {np.std(samples):.2e} rad")
 
 ## Mirror jitter
 
-Vibrations of the retro-reflection mirror, as white acceleration noise with a constant ASD. The default is 1e-8 m/s²/√Hz from 0.1 Hz to 100 Hz with 1000 lines. Each acceleration line a sin(2π f t + phase) displaces the mirror by -a sin(2π f t + phase) / (2π f)². The displacement x changes the path of the reflected beam by 2x, so the laser phase of the pulse changes by 2 k_1 x.
+Vibrations of the retro-reflection mirror, as white acceleration noise with a constant ASD. The default is 1e-8 m/s²/√Hz from 0.1 Hz to 100 Hz with 1000 lines. Each acceleration line a sin(2π f t + phase) displaces the mirror by -a sin(2π f t + phase) / (2π f)². The displacement x changes the path of the reflected beam by 2x, so the laser phase of the pulse changes by 2 k_1 x, with k_1 of the untuned laser (see [Physics model](Physics-Model#doppler-tuning)).
 
 1. Set the spectrum (optional): `set_white_mirror_jitter(acceleration_asd, min_frequency, max_frequency, number_of_lines)`.
 2. Add `"Mirror Jitter"` to `interferometer.noise`.
@@ -66,7 +66,7 @@ random_phases = rng.uniform(0, 2 * np.pi, len(gravitational_model.frequencies_an
 jitter = total(numerical_phases(random_phases_mirror_jitter = random_phases, **settings)) - reference
 ```
 
-Mirror jitter only enters two-photon pulses. The displacement is taken at the reflection time of laser 1, one baseline / c after its emission. This time and the frequency of the reflected beam ([one per pulse](Physics-Model#doppler-tuning)) are the same for both arms and for both ensembles of a gradiometer, so a common mirror jitter cancels exactly in a two-photon gradiometer. Both noise sources can be combined: `noise = ["Laser Phase", "Mirror Jitter"]`.
+Mirror jitter only enters two-photon pulses. The displacement is taken at the reflection time of laser 1, one baseline / c after its emission. This time and the wave number k_1 are the same for both arms and for both ensembles of a gradiometer, so a common mirror jitter cancels exactly in a two-photon gradiometer. Both noise sources can be combined: `noise = ["Laser Phase", "Mirror Jitter"]`.
 
 ## Gravity gradient noise
 

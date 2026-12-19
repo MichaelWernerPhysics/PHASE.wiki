@@ -67,7 +67,7 @@ Earlier versions called the parameters `ideal_potential` and `ideal_trajectory`.
 | Parameter | Default | Meaning |
 | --- | --- | --- |
 | `include_FSL_contribution` | `True` | Resolve the travel time of every pulse to each arm |
-| `include_Doppler_effect` | `True` | Doppler tuned lasers and the Doppler terms in the kick |
+| `include_Doppler_effect` | `True` | Doppler tuning of single photon pulses (laser frequency and kick). Two-photon pulses do not depend on it, see [Physics model](Physics-Model#doppler-tuning) |
 | `include_internal_state_changes` | `False` | Rest energy, mass defect and redshift of the excited state. Required for single photon transitions with the finite speed of light |
 
 Gravitational waves act through the light travel time, so they need `include_FSL_contribution = True`.
