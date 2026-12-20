@@ -21,7 +21,7 @@ With the default of 1000 steps, the results hardly depend on the number of steps
 | [Butterfly](Defining-an-Interferometer#a-custom-geometry-the-butterfly), T = 0.5 s, homogeneous field, without the finite speed of light (exact: 0) | 1e-31 rad | -4e-32 rad |
 | Gravity gradient term of a Bragg MZI (T = 1 s, v0 = 0, 283 rad), relative error against an exact calculation | 1.8e-12 | 4.4e-13 |
 | The same MZI: error of the propagation and of the kick phase (opposite signs, they cancel in the total) | 4.1e-5 rad | 1.0e-5 rad |
-| Finite speed of light correction, Raman MZI (tutorial section 3) | 1.549525014351e1 rad | 1.549525014351e1 rad |
+| Finite speed of light correction, Bragg MZI (tutorial section 3) | 1.549525014351e1 rad | 1.549525014351e1 rad |
 | Test mass signal (tutorial section 9) | -1.681805826e-3 rad | -1.681805826e-3 rad |
 
 To check the convergence for a new geometry or a very local potential, compare the results for n and 2n steps.
@@ -51,17 +51,17 @@ The tutorial ([examples/phase_tutorial.py](https://github.com/MichaelWernerPhysi
 
 | Check | Analytic expectation | Relative deviation |
 | --- | --- | --- |
-| Raman MZI, T = 1 s and T = 0.1 s | -k_eff g T² | 0, the 28 digits of the comparison (3e-40, 9e-40 with 45 digits) |
+| Bragg MZI, T = 1 s and T = 0.1 s | -k_eff g T² | 0, the 28 digits of the comparison (3e-40, 9e-40 with 45 digits) |
 | Gravity gradient term, two launch conditions | k_eff Γ T² (z₀ + (v₀ + v_rec / 2) T - 7/12 g T²) | 1.2e-6: the terms of order Γ² T² |
 | Recoil term in the gradient, n = 5, T = 0.2 s | ħ (n k_eff)² Γ T³ / (2m) | 9.7e-7 |
-| Finite speed of light, Raman MZI, 1000 and 2000 steps | 3 k_eff g T² (g T - v) / c | 7.5e-8, the higher orders in 1/c |
+| Finite speed of light, Bragg MZI, 1000 and 2000 steps | 3 k_eff g T² (g T - v) / c | 7.5e-8, the higher orders in 1/c |
 | Sr clock MZI, light up and down | ∓ k g T² | 3.3e-9, the FSL corrections of order g T / c |
 | Multi-diamond, Q = 1 to 3 diamonds, n = 1 and 10 | -Q n k g T² | 1.1e-11 for n = 1, the FSL corrections of order g T / c; 8.6e-8 / Q for n = 10, the timing of the split pulses (see [Defining an interferometer](Defining-an-Interferometer#pulse-types-and-k-vectors)) |
 | Gradiometer, Δz = 5 m | -k_eff Γ T² Δz | 1.8e-6, the gradient terms of higher order |
 | Tidal acceleration | -k_eff a T² | 9e-21, the 28 digits of the comparison (6e-33 with 45 digits) |
 | Gravitational wave response, h = 2e-15 vs 1e-15 | ratio 2 | 2.000000 |
 
-Run `pixi run tutorial` to reproduce the table. The tutorial compares the results in your `decimal` context, i.e. with Python's default of 28 digits (see [Numerical precision](#numerical-precision)). This limits the deviations of the Raman MZI and of the tide: the tide is the difference of two phases of 1.6e8 rad, which 28 digits resolve to about 1e-20 rad. With `decimal.getcontext().prec = 45` before the tutorial, they are 3e-40, 9e-40 and 6e-33. Before PHASE 0.2.0, the tutorial printed these as well, since `import phase` set the precision of the global context.
+Run `pixi run tutorial` to reproduce the table. The tutorial compares the results in your `decimal` context, i.e. with Python's default of 28 digits (see [Numerical precision](#numerical-precision)). This limits the deviations of the Bragg MZI and of the tide: the tide is the difference of two phases of 1.6e8 rad, which 28 digits resolve to about 1e-20 rad. With `decimal.getcontext().prec = 45` before the tutorial, they are 3e-40, 9e-40 and 6e-33. Before PHASE 0.2.0, the tutorial printed these as well, since `import phase` set the precision of the global context.
 
 Up to PHASE 0.2.0, the finite speed of light correction was 1.549525030423e1 rad (deviation 8.5e-8): the laser phase of two-photon pulses saw the Doppler tuning (see [Physics model](Physics-Model#doppler-tuning)).
 

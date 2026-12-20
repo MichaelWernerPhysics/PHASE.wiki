@@ -104,7 +104,7 @@ Details are in [Signals and noise](Signals-and-Noise).
 
 ## Working with differences
 
-The absolute phases are large: a Raman MZI with T = 1 s has a laser phase of -1.6e8 rad. Most questions are about a small part of it. Compute it as a difference of two runs that differ only in that effect:
+The absolute phases are large: a two-photon MZI of Rubidium (k_eff = 4π / 780 nm) with T = 1 s has a laser phase of -1.6e8 rad. Most questions are about a small part of it. Compute it as a difference of two runs that differ only in that effect:
 
 ```python
 settings = dict(interferometer = mzi, initial_height = 0, initial_velocity = 10)

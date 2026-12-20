@@ -32,7 +32,7 @@ Set the `direction` of the `LightPulse`: `"Up"` for light from the lower laser, 
 
 ## The total phase is huge
 
-A Raman MZI with T = 1 s has a phase of -1.6e8 rad, that is -k_eff g T². Effects of interest are usually small parts of it. Compute them as a difference of two runs, see [Computing phases](Computing-Phases#working-with-differences).
+A two-photon MZI of Rubidium (k_eff = 4π / 780 nm) with T = 1 s has a phase of -1.6e8 rad, that is -k_eff g T². Effects of interest are usually small parts of it. Compute them as a difference of two runs, see [Computing phases](Computing-Phases#working-with-differences).
 
 ## My gravitational wave has no effect
 
