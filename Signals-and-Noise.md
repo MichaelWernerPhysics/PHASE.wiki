@@ -112,7 +112,7 @@ signal = total(numerical_phases(**test_mass, **settings)) - reference
 - `TestMass(experiment, radial_distance, mass_density = 19250)`: the radial distance of the mass from the baseline in m and the density in kg/m³, both used by `StanfordMass`. The simplified ring is centred on the baseline and only accepts `radial_distance = 0`.
 - The gravitational constant is `scipy.constants.G` (CODATA).
 - `tungsten_positions`: the heights of the masses in m. Several masses add up.
-- `only_tungsten = True` uses only the gravity of the test masses (and the GGN), which isolates the signal.
+- The signal of a test mass is the difference of two runs, with and without the test mass, as above. Earlier versions had the option `only_tungsten = True`, which gave the signal in first order as the propagation phase of a single run. It has been removed and now raises a `ValueError`.
 - PHASE tabulates the potential and the acceleration of a mass on 100 000 points from -10 m to 10 m around it and interpolates them (cubic). Outside this range, the table is extrapolated.
 - Tables for the default geometries ship with PHASE. Other parameters create a new table on first use and store it in the cache directory: `PHASE_CACHE_DIR` if this environment variable is set, otherwise `~/Library/Caches/phase` (macOS), `%LOCALAPPDATA%\phase\Cache` (Windows) or `~/.cache/phase` (Linux). For `StanfordMass`, this evaluates a triple integral per point and takes about 15 minutes.
 - The signal is local, but 1000 steps per pulse separation resolve it: -1.681805826e-3 rad with 1000 and with 2000 steps (tutorial section 9).

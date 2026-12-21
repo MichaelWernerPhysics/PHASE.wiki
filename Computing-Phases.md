@@ -22,7 +22,7 @@ A list with five entries:
 | 3 | Trajectory of the upper arm: a list of `[height, time step, internal state]` |
 | 4 | Trajectory of the lower arm |
 
-Each trajectory entry holds the height at the end of a time step, the length of the step and the internal state during it. Both arms start at the launch height. The tutorial (section 1b) shows how to plot them; `print_trajectory = True` plots them directly.
+Each trajectory entry holds the height at the end of a time step, the length of the step and the internal state during it. Both arms start at the launch height. The tutorial (section 1b) shows how to plot them; `plot_trajectories` plots them in one call (see [Plotting the trajectories](#plotting-the-trajectories)).
 
 The trajectories are mainly a debugging aid: they show whether a new geometry does what you intended, e.g. whether the arms separate and recombine and when they change their internal state. For the physics, use the phases 0 to 2.
 
@@ -94,13 +94,28 @@ Details are in [Signals and noise](Signals-and-Noise).
 | `z_offset` | 10.0 | Height of the surface in m for the GGN model `"underground"` |
 | `test_mass` | `None` | Tungsten test mass, a `TestMass` |
 | `tungsten_positions` | `None` | Heights of the test masses in m (a number or a list) |
-| `only_tungsten` | `False` | Only the gravity of the test masses (and the GGN) is used. Isolates the test mass signal |
 
-### Output
+Earlier versions had the options `only_tungsten` and `print_trajectory`. Both are still accepted with a `DeprecationWarning` and will be removed in version 1.0:
 
-| Parameter | Default | Meaning |
-| --- | --- | --- |
-| `print_trajectory` | `False` | Plot both arms with matplotlib |
+- `print_trajectory` no longer has an effect. Use `plot_trajectories` (see [Plotting the trajectories](#plotting-the-trajectories)).
+- `only_tungsten = False` was the default and changes nothing. `only_tungsten = True` raises a `ValueError`: the signal of a test mass is the phase with the test mass minus the phase without it (see [Signals and noise](Signals-and-Noise#test-masses)).
+
+## Plotting the trajectories
+
+`plot_trajectories` takes the same arguments as `numerical_phases`, computes both arms and plots their height over the time since the start of the sequence (upper arm black, lower arm red):
+
+```python
+from phase import plot_trajectories
+
+plot_trajectories(interferometer = mzi, initial_height = 0, initial_velocity = 10)
+```
+
+It opens the plot window and returns the matplotlib figure. With `show = False` it only builds the figure, e.g. to add to it or to save it:
+
+```python
+figure = plot_trajectories(interferometer = mzi, initial_height = 0, initial_velocity = 10, show = False)
+figure.savefig("trajectories.png")
+```
 
 ## Working with differences
 
