@@ -104,6 +104,8 @@ A `GravWave` has the strain h(t) = h sin(2π f t + φ₀). It stretches the base
 
 For Raman pulses with k_1 ≠ k_2, the atom is excited when laser 1 arrives, after the way via the mirror. The propagation phase then carries the share (k_1 - k_2) / k_eff of the signal (8.8e-6 for the 6.8 GHz transition of Rubidium). A single interferometer also responds with (k_1 - k_2) B / 2 · Σ n_i h(t_i), with the baseline B between the upper laser and the mirror. This term cancels in a gradiometer.
 
+**Limit of the model.** PHASE takes the strain at the emission time of each pulse and keeps it for the whole light path. The exact light travel time contains the mean strain along the path instead, i.e. to first order the strain at the time when the light is in the middle of the path. For a gradiometer with the distance L between the ensembles, the response of PHASE therefore lacks the time shift L / 2c (plus the light travel time from the laser to the first ensemble) and the factor sinc(ω L / 2c) of Eq. (8) of Graham et al. 2016, [10.1103/PhysRevD.94.104022](https://doi.org/10.1103/PhysRevD.94.104022), and of Eq. (38) of the [gravitational wave paper](Publications). The missing part has the relative size ω L / 2c and is in quadrature to the response (7e-7 for L = 69 m and f = 1 Hz); the amplitude is wrong only to second order. The model holds for ω L / c ≪ 1: it covers terrestrial detectors, but not space baselines, where ω L / c can be of order 1.
+
 Up to PHASE 0.2.0, the laser phase of two-photon pulses used the height above the mirror without the wave, and Bragg and Raman gradiometers responded with only 1e-11 of 2 k_eff h L.
 
 ## Coordinates
